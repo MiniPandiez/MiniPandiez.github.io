@@ -204,6 +204,10 @@
   .totop.show { opacity: 1; pointer-events: auto; transform: none; }
   footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
   footer a:hover { color: var(--accent); }
+  .bring { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .bring .card { margin: 0; padding: 22px; }
+  .bring h4 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+  .bring p { margin: 0; font-size: 14.5px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -227,8 +231,8 @@
   <div class="wrap">
     <div class="chip rise" style="--i:0"><i></i>Toronto, ON · University of Toronto</div>
     <h1 class="rise" style="--i:1"><span class="grad">Taichi Imura<br>Poolthupya</span></h1>
-    <p class="role rise" style="--i:2">Aspiring Software Engineer &amp; Quantitative Developer</p>
-    <p class="lead rise" style="--i:3">Statistics student building data pipelines, risk analytics and machine learning tooling in Python and SQL, with a focus on reliable, well-tested systems for financial markets.</p>
+    <p class="role rise" style="--i:2">Aspiring Software Engineer, AI/ML &amp; Quantitative Developer</p>
+    <p class="lead rise" style="--i:3">Statistics student developing AI/ML solutions, data pipelines and risk analytics in Python and SQL, with a focus on reliable, well-tested and cloud-ready systems.</p>
     <div class="cta rise" style="--i:4">
       <a class="btn primary" href="#projects">View projects &darr;</a>
       <a class="btn ghost" href="#contact">Get in touch</a>
@@ -271,6 +275,14 @@
       <div class="card reveal" style="--d:.16s"><div class="num" data-count="5000" data-suffix="+">5,000+</div><div class="cap">Daily data points automated<br>MacNicol &amp; Associates</div></div>
       <div class="card reveal" style="--d:.24s"><div class="num" data-count="30" data-prefix="+" data-suffix="%">+30%</div><div class="cap">Reporting efficiency<br>MacNicol &amp; Associates</div></div>
       <div class="card reveal" style="--d:.32s"><div class="num" data-count="25" data-prefix="&minus;" data-suffix="%">&minus;25%</div><div class="cap">SQL query execution time<br>Fund Through</div></div>
+    </div>
+    <h3 class="reveal" style="margin:44px 0 16px;font-size:24px">What I bring</h3>
+    <div class="bring">
+      <div class="card reveal" style="--d:0.00s"><h4>AI/ML solution development</h4><p>Defined model evaluation metrics during an AI/ML internship, and built an invoice risk model end to end, from data to a scoring API.</p></div>
+      <div class="card reveal" style="--d:0.08s"><h4>Python and SQL</h4><p>Python pipelines and SQL ETL across my internships, plus point-in-time feature engineering in SQL.</p></div>
+      <div class="card reveal" style="--d:0.16s"><h4>Cloud-based development</h4><p>Containerized services built and tested on GitHub Actions, with an Azure Container Apps deployment guide. Currently building hands-on Azure experience.</p></div>
+      <div class="card reveal" style="--d:0.24s"><h4>Analysis and communication</h4><p>Built risk baselines and reporting for decision-makers and non-technical stakeholders, and document assumptions and limitations.</p></div>
+      <div class="card reveal" style="--d:0.32s"><h4>Collaboration and learning</h4><p>Partnered with engineering teams and shipped a prototype in a 36-hour team hackathon, with close attention to data quality and detail.</p></div>
     </div>
   </section>
 
@@ -384,7 +396,14 @@
         <a class="repo" href="https://github.com/MiniPandiez/data-pipeline-web-scraper" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub <span class="arr">&#8599;</span></a>
       </article>
       <article class="card reveal" style="grid-column: 1 / -1">
-        <span class="badge alt">Project 04 · Hackathon</span>
+        <span class="badge alt">Project 04 · AI/ML</span>
+        <h3>Invoice Risk Scorer: Explainable Late-Payment Prediction</h3>
+        <p class="sub">An end-to-end machine learning service on synthetic invoice data. SQL builds point-in-time features so the model never sees the future, a scikit-learn model is evaluated on a time-based split against a simple baseline, and a Flask API returns each risk score with the factors behind it. Includes a model card, automated tests, a Docker container verified in CI and an Azure deployment guide.</p>
+        <div class="techs"><span>Python</span><span>SQL</span><span>Scikit-learn</span><span>Flask</span><span>Docker</span><span>pytest</span><span>GitHub Actions CI</span></div>
+        <a class="repo" href="https://github.com/MiniPandiez/invoice-risk-scorer" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View source on GitHub <span class="arr">&#8599;</span></a>
+      </article>
+      <article class="card reveal" style="grid-column: 1 / -1">
+        <span class="badge alt">Project 05 · Hackathon</span>
         <h3>UofTHacks 13: Python/Flask Web App Prototype</h3>
         <p class="sub">Collaborated with a team over a 36-hour sprint (January 2026) to build a Python/Flask web application prototype, instrumenting API endpoints to capture and process user interaction data.</p>
         <div class="techs"><span>Python</span><span>Flask</span><span>API Endpoints</span><span>Team Collaboration</span></div>
@@ -400,6 +419,7 @@
       <div class="card reveal"><h3>Languages</h3><div class="chips"><span>Python</span><span>SQL</span><span>C++</span></div></div>
       <div class="card reveal" style="--d:.08s"><h3>Analytics &amp; Visualization</h3><div class="chips"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Scikit-learn</span><span>SymPy</span><span>BeautifulSoup</span><span>Excel</span></div></div>
       <div class="card reveal" style="--d:.16s"><h3>Tools &amp; Databases</h3><div class="chips"><span>Relational Databases</span><span>ETL Pipelines</span><span>Git</span><span>Linux Command Line</span><span>pytest</span><span>GitHub Actions CI</span></div></div>
+      <div class="card reveal"><h3>AI/ML &amp; Cloud</h3><div class="chips"><span>Classification Models</span><span>Model Evaluation</span><span>Explainable ML</span><span>Flask APIs</span><span>Docker</span><span>Microsoft Azure (learning)</span></div></div>
       <div class="card reveal" style="--d:.24s"><h3>Analytical Competencies</h3><div class="chips"><span>Statistical Inference</span><span>KPI Definition</span><span>Data Quality Validation</span><span>Time-Series Analysis</span><span>Hypothesis Testing</span></div></div>
     </div>
   </section>
