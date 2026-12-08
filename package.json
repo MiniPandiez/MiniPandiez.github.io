@@ -1,0 +1,11 @@
+{
+  "name": "minipandiez.github.io",
+  "private": true,
+  "description": "Portfolio website of Taichi Imura Poolthupya",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "validate": "npx --yes html-validate@9 index.html 404.html"
+  },
+  "license": "MIT"
+}

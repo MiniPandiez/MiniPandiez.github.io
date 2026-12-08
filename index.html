@@ -1,843 +1,421 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Portfolio of Taichi Imura Poolthupya: Statistics and Data Science student at the University of Toronto, seeking Software Engineer and Quantitative Developer opportunities.">
-<meta name="theme-color" content="#070b14">
-<link rel="canonical" href="https://minipandiez.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://minipandiez.github.io/">
-<meta property="og:title" content="Taichi Imura Poolthupya | Portfolio">
-<meta property="og:description" content="Statistics & Data Science student at the University of Toronto. Quantitative finance, data engineering and machine learning projects.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233ddc97'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='%2304120b' font-family='Arial'%3ETP%3C/text%3E%3C/svg%3E">
-<title>Taichi Poolthupya | Portfolio</title>
-<script>document.documentElement.classList.add("js");</script>
-<style>
-  :root {
-    --bg: #070b14; --panel: rgba(17, 25, 40, .62); --panel-solid: #0f1726; --border: rgba(120, 150, 200, .16);
-    --border-hi: rgba(61, 220, 151, .45); --text: #e8eef8; --muted: #8fa0bd;
-    --accent: #3ddc97; --accent2: #5aa9ff; --accent3: #a78bfa; --danger: #ff6b6b;
-    --radius: 18px;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taichi Poolthupya | Machine Learning, Software &amp; Quantitative Development</title>
+  <meta name="description" content="Portfolio of Taichi Imura Poolthupya, a Statistics and Data Science co-op student at the University of Toronto. PyTorch experiments, data pipelines, a C++ simulation engine and quantitative finance tools, with live demos.">
+  <meta name="author" content="Taichi Imura Poolthupya">
+  <meta name="theme-color" content="#070b14">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://minipandiez.github.io/">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://minipandiez.github.io/">
+  <meta property="og:title" content="Taichi Imura Poolthupya | Portfolio">
+  <meta property="og:description" content="Statistics and Data Science co-op student at the University of Toronto. Machine learning, software and quantitative development projects with live demos.">
+  <meta property="og:image" content="https://minipandiez.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Taichi Imura Poolthupya",
+    "url": "https://minipandiez.github.io/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Toronto" },
+    "knowsAbout": ["Machine learning", "PyTorch", "Statistics", "Python", "C++", "SQL", "Quantitative finance"],
+    "sameAs": ["https://github.com/MiniPandiez", "https://www.linkedin.com/in/taichi-poolthupya-558075256"]
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
-  a { color: inherit; }
-
-  /* ---------- Background ---------- */
-  .bg { position: fixed; inset: 0; z-index: -3; overflow: hidden; pointer-events: none; }
-  .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .32; will-change: transform; animation: drift 26s ease-in-out infinite alternate; }
-  .orb.o1 { width: 560px; height: 560px; background: var(--accent); top: -160px; left: -140px; }
-  .orb.o2 { width: 620px; height: 620px; background: var(--accent2); top: 28%; right: -220px; animation-duration: 32s; animation-delay: -8s; opacity: .28; }
-  .orb.o3 { width: 520px; height: 520px; background: var(--accent3); bottom: -200px; left: 22%; animation-duration: 38s; animation-delay: -15s; opacity: .22; }
-  @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(90px, 70px, 0) scale(1.18); } }
-  .grid {
-    position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse at 50% 25%, #000 15%, transparent 72%);
-            mask-image: radial-gradient(ellipse at 50% 25%, #000 15%, transparent 72%);
-  }
-  #ticker { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; opacity: .55; }
-  .page { position: relative; z-index: 1; }
-
-  /* ---------- Scroll progress + nav ---------- */
-  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
-              background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); z-index: 50; }
-  nav { position: sticky; top: 0; z-index: 40; transition: background .3s, border-color .3s, box-shadow .3s; border-bottom: 1px solid transparent; }
-  nav.scrolled { background: rgba(7, 11, 20, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--border); box-shadow: 0 8px 30px rgba(0,0,0,.25); }
-  .nav-in { max-width: 1120px; margin: auto; padding: 14px 24px; display: flex; align-items: center; gap: 28px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; margin-right: auto; letter-spacing: .01em; }
-  .brand .mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 13px; color: #04120b;
-                 background: linear-gradient(135deg, var(--accent), var(--accent2)); }
-  .links { display: flex; gap: 22px; }
-  .links a { color: var(--muted); text-decoration: none; font-size: 14px; position: relative; padding: 4px 0; transition: color .2s; }
-  .links a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
-  .links a:hover, .links a.active { color: var(--text); }
-  .links a:hover::after, .links a.active::after { transform: scaleX(1); }
-  @media (max-width: 640px) { .brand span.name { display: none; } .links { gap: 14px; } .nav-in { gap: 12px; } }
-
-  /* ---------- Layout ---------- */
-  .wrap { max-width: 1120px; margin: auto; padding: 0 24px; }
-  .block { padding: 72px 0 8px; }
-  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin: 0 0 6px; }
-  .sec-title { font-size: clamp(28px, 4vw, 38px); margin: 0 0 28px; letter-spacing: -.01em; }
-
-  /* ---------- Hero ---------- */
-  .hero { min-height: 88vh; display: flex; align-items: center; padding: 56px 0 40px; }
-  .hero .chip { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--accent); border: 1px solid rgba(61,220,151,.35);
-                background: rgba(61,220,151,.07); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
-  .hero .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(61,220,151,.6); animation: pulse 2.2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(61,220,151,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,151,0); } }
-  .hero h1 { font-size: clamp(40px, 7.4vw, 82px); line-height: 1.04; margin: 0 0 14px; letter-spacing: -.03em; }
-  .grad { background: linear-gradient(100deg, #fff 0%, var(--accent) 45%, var(--accent2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-          background-size: 200% 100%; animation: shine 9s ease-in-out infinite alternate; }
-  @keyframes shine { to { background-position: 100% 0; } }
-  .hero .role { font-size: clamp(17px, 2.2vw, 24px); color: var(--text); font-weight: 500; margin: 0 0 18px; }
-  .hero .lead { color: var(--muted); max-width: 640px; font-size: 17px; margin: 0 0 32px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .2s, box-shadow .2s, background .2s, border-color .2s; font-family: inherit; }
-  .btn.primary { background: linear-gradient(135deg, var(--accent), #35c4b0); color: #04120b; box-shadow: 0 10px 30px rgba(61,220,151,.25); }
-  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(61,220,151,.38); }
-  .btn.ghost { border-color: var(--border); color: var(--text); background: rgba(255,255,255,.03); }
-  .btn.ghost:hover { border-color: var(--border-hi); transform: translateY(-2px); background: rgba(61,220,151,.06); }
-  .scroll-hint { margin-top: 56px; color: var(--muted); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
-  .scroll-hint .mouse { width: 22px; height: 34px; border: 2px solid var(--muted); border-radius: 12px; position: relative; opacity: .7; }
-  .scroll-hint .mouse::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); animation: wheel 1.8s infinite; }
-  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
-  .rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * .12s + .1s); }
-  @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-
-  /* ---------- Cards ---------- */
-  .card { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
-          backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); margin-bottom: 20px; overflow: hidden; }
-  .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
-                  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(61,220,151,.10), transparent 45%); }
-  .card:hover::before { opacity: 1; }
-  .card h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.01em; }
-  .card p { margin: 0 0 14px; }
-  .card p.sub { color: var(--muted); font-size: 15px; margin-bottom: 0; }
-
-  /* scroll reveal */
-  .js .reveal { opacity: 0; transform: translateY(32px) scale(.985); }
-  .js .reveal.in { opacity: 1; transform: none; transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
-  .js .reveal.done { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, opacity .3s ease; transition-delay: 0s; }
-  .card.done:hover { transform: translateY(-4px); border-color: var(--border-hi); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
-
-  /* ---------- About ---------- */
-  .about { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; }
-  .about .card { margin-bottom: 0; }
-  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
-  .facts dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-top: 14px; }
-  .facts dt:first-child { margin-top: 0; }
-  .facts dd { margin: 2px 0 0; font-weight: 500; }
-  .facts dd small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top: 2px; }
-
-  .impact { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-top: 20px; }
-  .impact .card { margin: 0; text-align: left; padding: 22px; }
-  .impact .num { font-size: clamp(32px, 4vw, 42px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1;
-                 background: linear-gradient(120deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
-  .impact .cap { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.4; }
-
-  /* ---------- Timeline ---------- */
-  .timeline { position: relative; padding-left: 30px; }
-  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--accent2), transparent); border-radius: 2px; }
-  .job { position: relative; margin-bottom: 20px; }
-  .job::before { content: ""; position: absolute; left: -30px; top: 30px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 6px rgba(61,220,151,.1); }
-  .jobhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; align-items: baseline; }
-  .jobhead h3 { font-size: 20px; margin: 0; }
-  .when { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-  .org { color: var(--accent2); font-size: 15px; margin: 2px 0 12px; font-weight: 500; }
-  .job ul { margin: 0; padding-left: 20px; color: #cbd6ea; font-size: 15px; }
-  .job li { margin-bottom: 7px; padding-left: 4px; }
-  .job li::marker { color: var(--accent); }
-
-  /* ---------- Projects ---------- */
-  .badge { display: inline-block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
-           color: #04120b; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
-  .badge.alt { background: rgba(90,169,255,.12); color: var(--accent2); border: 1px solid rgba(90,169,255,.35); }
-  .techs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .techs span, .chips span { font-size: 12.5px; color: var(--accent2); border: 1px solid rgba(90,169,255,.28); background: rgba(90,169,255,.07); padding: 4px 12px; border-radius: 999px; transition: transform .2s, background .2s; }
-  .techs span:hover, .chips span:hover { transform: translateY(-2px); background: rgba(90,169,255,.16); }
-  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .projects-grid .card { margin-bottom: 0; }
-  @media (max-width: 860px) { .projects-grid { grid-template-columns: 1fr; } }
-
-  .demo { background: rgba(7, 11, 20, .55); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-top: 20px; }
-  .demo h4 { margin: 0 0 4px; font-size: 18px; }
-  .demo .sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
-  .field { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 5px; }
-  .field input, .field select { background: rgba(255,255,255,.04); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; width: 128px; font-size: 14px; font-family: inherit; transition: border-color .2s, box-shadow .2s; }
-  .field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(61,220,151,.15); }
-  .field select option { background: var(--panel-solid); }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
-  .stat { background: rgba(255,255,255,.035); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-  .stat .label { font-size: 12px; color: var(--muted); }
-  .stat .value { font-size: 21px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .pos { color: var(--accent); } .neg { color: var(--danger); }
-  canvas#chart { width: 100%; height: 320px; display: block; background: rgba(7,11,20,.6); border-radius: 12px; border: 1px solid var(--border); }
-  .legend { font-size: 13px; color: var(--muted); margin-top: 10px; }
-  .legend span { margin-right: 18px; }
-  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
-  .note { font-size: 12.5px; color: var(--muted); margin: 12px 0 0 !important; }
-  .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: start; }
-  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 500; }
-  td.num { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
-
-  /* ---------- Skills ---------- */
-  .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-  .skill-grid .card { margin: 0; }
-  .skill-grid h3 { font-size: 15px; color: var(--accent); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips span { color: var(--text); border-color: var(--border); background: rgba(255,255,255,.04); }
-
-  /* ---------- Contact ---------- */
-  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .contact-grid a.card { text-decoration: none; margin: 0; padding: 22px; display: block; }
-  .contact-grid .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
-  .contact-grid .v { font-weight: 600; margin-top: 4px; word-break: break-word; }
-  .contact-grid .arrow { float: right; color: var(--accent); transition: transform .25s; }
-  .contact-grid a.card:hover .arrow { transform: translate(4px, -4px); }
-  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 56px 24px 40px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .orb, .grad, .hero .chip i, .scroll-hint .mouse::after { animation: none; }
-    .rise { animation: none; }
-    .js .reveal, .js .reveal.in { opacity: 1; transform: none; transition: none; }
-  }
-  .points { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
-  .points li { margin-bottom: 6px; }
-  .points li::marker { color: var(--accent); }
-  .repo { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 9px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--border); background: rgba(255,255,255,.04); transition: transform .2s, border-color .2s, background .2s; }
-  .repo:hover { transform: translateY(-2px); border-color: var(--border-hi); background: rgba(61,220,151,.08); }
-  .repo svg { width: 18px; height: 18px; fill: currentColor; }
-  .repo .arr { color: var(--accent); transition: transform .2s; }
-  .repo:hover .arr { transform: translate(3px, -3px); }
-  .totop { position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; text-decoration: none; color: #04120b; font-weight: 800; font-size: 20px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 10px 30px rgba(61,220,151,.3); opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .3s, transform .3s; z-index: 45; }
-  .totop.show { opacity: 1; pointer-events: auto; transform: none; }
-  footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-  footer a:hover { color: var(--accent); }
-  .bring { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-  .bring .card { margin: 0; padding: 22px; }
-  .bring h4 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
-  .bring p { margin: 0; font-size: 14.5px; color: var(--muted); }
-</style>
+  </script>
+  <script src="assets/js/boot.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="bg"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="grid"></div></div>
-<canvas id="ticker" aria-hidden="true"></canvas>
-<div id="progress"></div>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="icon-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 16 16"><path d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.32 1.25h.02zm4.9 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm-1 1 9 7 9-7"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  </svg>
 
-<div class="page">
-
-<nav id="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top"><div class="mark">TP</div><span class="name">Taichi Poolthupya</span></a>
-    <div class="links">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-    </div>
+  <div class="backdrop" aria-hidden="true">
+    <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+    <div class="backdrop-grid"></div>
+    <canvas id="ticker"></canvas>
   </div>
-</nav>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="chip rise" style="--i:0"><i></i>Toronto, ON · University of Toronto</div>
-    <h1 class="rise" style="--i:1"><span class="grad">Taichi Imura<br>Poolthupya</span></h1>
-    <p class="role rise" style="--i:2">Aspiring Software Engineer, AI/ML &amp; Quantitative Developer</p>
-    <p class="lead rise" style="--i:3">Statistics student building and evaluating machine learning models, data pipelines and risk analytics in Python, PyTorch and SQL, with a focus on reliable, well-tested and cloud-ready systems.</p>
-    <div class="cta rise" style="--i:4">
-      <a class="btn primary" href="#projects">View projects &darr;</a>
-      <a class="btn ghost" href="#contact">Get in touch</a>
-      <a class="btn ghost" href="https://github.com/MiniPandiez" target="_blank" rel="noopener">GitHub &#8599;</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/taichi-poolthupya-558075256" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-    </div>
-    <div class="scroll-hint rise" style="--i:6"><div class="mouse"></div>Scroll</div>
-  </div>
-</header>
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Taichi Poolthupya, back to top"><span class="brand-mark" aria-hidden="true">TP</span><span class="brand-name">Taichi Poolthupya</span></a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span><span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<main class="wrap">
-
-  <!-- ABOUT -->
-  <section class="block" id="about">
-    <p class="eyebrow reveal">About</p>
-    <h2 class="sec-title reveal">Statistical rigour, applied to software</h2>
-    <div class="about">
-      <div class="card reveal">
-        <p>I am a Statistics major with a Data Science minor at the University of Toronto (expected graduation May 2028), focused on applying statistical rigour to software systems in finance and technology. I am seeking Software Engineer and Quantitative Developer opportunities.</p>
-        <p>My experience spans AI/ML engineering, quantitative analysis at an asset management firm, and data engineering. I have automated the processing of thousands of daily market data points, established portfolio risk baselines (VaR and volatility), and built SQL ETL pipelines. I value data quality, correctness and performance.</p>
-        <p style="margin-bottom:0">Outside of work, I build projects that turn financial concepts into testable code, including a strategy backtester and options pricer you can try below.</p>
-      </div>
-      <div class="card reveal" style="--d:.12s">
-        <dl class="facts" style="margin:0">
-          <dt>Education</dt>
-          <dd>B.Sc. (Co-op), Statistics Major &amp; Data Science Minor<small>University of Toronto · Sep 2024 – May 2028 (expected)</small></dd>
-          <dt>Relevant coursework</dt>
-          <dd><small style="font-size:14px;color:var(--text)">Probability &amp; Statistical Inference, Machine Learning Fundamentals, Multivariable Calculus, Data Structures &amp; Algorithms, Object-Oriented Programming</small></dd>
-          <dt>Location</dt>
-          <dd>Toronto, ON</dd>
-          <dt>Seeking</dt>
-          <dd>Software Engineer &amp; Quantitative Developer roles</dd>
-        </dl>
-      </div>
-    </div>
-
-    <div class="impact">
-      <div class="card reveal" style="--d:0s"><div class="num" data-count="15" data-prefix="+" data-suffix="%">+15%</div><div class="cap">Model accuracy improvement<br>Tsuin.ai</div></div>
-      <div class="card reveal" style="--d:.08s"><div class="num" data-count="20" data-prefix="&minus;" data-suffix="%">&minus;20%</div><div class="cap">Data retrieval latency<br>Tsuin.ai</div></div>
-      <div class="card reveal" style="--d:.16s"><div class="num" data-count="5000" data-suffix="+">5,000+</div><div class="cap">Daily data points automated<br>MacNicol &amp; Associates</div></div>
-      <div class="card reveal" style="--d:.24s"><div class="num" data-count="30" data-prefix="+" data-suffix="%">+30%</div><div class="cap">Reporting efficiency<br>MacNicol &amp; Associates</div></div>
-      <div class="card reveal" style="--d:.32s"><div class="num" data-count="25" data-prefix="&minus;" data-suffix="%">&minus;25%</div><div class="cap">SQL query execution time<br>FundThrough</div></div>
-    </div>
-    <h3 class="reveal" style="margin:44px 0 16px;font-size:24px">What I bring</h3>
-    <div class="bring">
-      <div class="card reveal" style="--d:0.00s"><h4>AI/ML solution development</h4><p>Defined model evaluation metrics during an AI/ML internship, and implemented, trained and evaluated a PyTorch network in a controlled experiment.</p></div>
-      <div class="card reveal" style="--d:0.08s"><h4>Python and SQL</h4><p>Python pipelines and SQL ETL across my internships, plus point-in-time feature engineering in SQL.</p></div>
-      <div class="card reveal" style="--d:0.16s"><h4>Cloud-based development</h4><p>Containerized services built and tested on GitHub Actions, with an Azure Container Apps deployment guide. Currently building hands-on Azure experience.</p></div>
-      <div class="card reveal" style="--d:0.24s"><h4>Analysis and communication</h4><p>Built risk baselines and reporting for decision-makers and non-technical stakeholders, and document assumptions and limitations.</p></div>
-      <div class="card reveal" style="--d:0.32s"><h4>Initiative and learning</h4><p>Developed API endpoints for a prototype during a 36-hour hackathon, and test ideas with experiments, reporting the results as they come out.</p></div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="block" id="experience">
-    <p class="eyebrow reveal">Education &amp; Experience</p>
-    <h2 class="sec-title reveal">Education and work experience</h2>
-    <div class="timeline">
-      <article class="card job reveal">
-        <div class="jobhead"><h3>B.Sc. (Co-op), Statistics Major &amp; Data Science Minor</h3><span class="when">Sep 2024 – May 2028 (expected)</span></div>
-        <div class="org">University of Toronto · Toronto, ON</div>
-        <ul>
-          <li>Relevant coursework: Probability &amp; Statistical Inference, Machine Learning Fundamentals, Multivariable Calculus, Data Structures &amp; Algorithms, Object-Oriented Programming.</li>
-        </ul>
-      </article>
-      <article class="card job reveal">
-        <div class="jobhead"><h3>AI/ML Software Engineer Intern</h3><span class="when">May 2026 – Aug 2026</span></div>
-        <div class="org">Tsuin.ai · Toronto, ON</div>
-        <ul>
-          <li>Defined evaluation metrics and data quality rules across large datasets, improving model accuracy by 15%.</li>
-          <li>Built reusable Python pipelines to audit and clean raw inputs, documenting assumptions and limitations.</li>
-          <li>Added performance monitoring to production predictive services, cutting data retrieval latency by 20%.</li>
-        </ul>
-      </article>
-      <article class="card job reveal">
-        <div class="jobhead"><h3>Quantitative Data Analyst</h3><span class="when">Jan 2026 – Apr 2026</span></div>
-        <div class="org">MacNicol &amp; Associates Asset Management Inc. · Toronto, ON</div>
-        <ul>
-          <li>Automated validation of 5,000+ daily data points in Python and Pandas, replacing manual Excel workflows.</li>
-          <li>Established repeatable statistical risk baselines (VaR, volatility), improving reporting efficiency by 30%.</li>
-        </ul>
-      </article>
-      <article class="card job reveal">
-        <div class="jobhead"><h3>Data Engineering Intern</h3><span class="when">May 2025 – Aug 2025</span></div>
-        <div class="org">FundThrough Inc. · Toronto, ON</div>
-        <ul>
-          <li>Built SQL pipelines to clean and structure data from 1,000+ business invoices.</li>
-          <li>Standardized metric definitions and communicated reliable analytics to non-technical stakeholders.</li>
-          <li>Cut query execution time on large datasets by 25% through column indexing and join refactoring.</li>
-        </ul>
-      </article>
-      <article class="card job reveal">
-        <div class="jobhead"><h3>Software Developer</h3><span class="when">Jan 2026</span></div>
-        <div class="org">UofTHacks 13 · Toronto, ON</div>
-        <ul>
-          <li>Developed API endpoints for a Python/Flask web app prototype during a 36-hour hackathon.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="block" id="projects">
-    <p class="eyebrow reveal">Projects</p>
-    <h2 class="sec-title reveal">Selected work</h2>
-
-    <article class="card reveal">
-      <span class="badge">Project 01 · Featured</span>
-      <h3>Quantitative Finance Lab: Strategy Backtester &amp; Options Pricer</h3>
-      <p class="sub">A tested Python library with an interactive browser demo. It simulates equity prices with geometric Brownian motion, backtests a moving-average crossover strategy against buy-and-hold (Sharpe ratio, maximum drawdown, CAGR, transaction costs, no look-ahead bias), and prices European options with Black-Scholes, the Greeks and implied volatility. 39 automated tests check the maths against textbook values, put-call parity and finite differences, and run in CI. The live demo below is a JavaScript port of the same models.</p>
-      <div class="techs"><span>Python</span><span>NumPy</span><span>pytest</span><span>GitHub Actions CI</span><span>JavaScript</span><span>Geometric Brownian Motion</span><span>Backtesting</span><span>Black-Scholes</span></div>
-      <a class="repo" href="https://github.com/MiniPandiez/quantitative-finance-lab" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View source on GitHub <span class="arr">&#8599;</span></a>
-
-      <div class="demo">
-        <h4>Strategy Backtester</h4>
-        <p class="sub">Simulates a seeded (reproducible) price path, then compares a moving-average crossover strategy with buy-and-hold.</p>
-        <div class="controls">
-          <label class="field">Seed <input id="seed" type="number" value="42"></label>
-          <label class="field">Drift μ (% / yr) <input id="mu" type="number" value="8" step="1"></label>
-          <label class="field">Volatility σ (% / yr) <input id="sigma" type="number" value="25" step="1"></label>
-          <label class="field">Fast SMA (days) <input id="fast" type="number" value="20" min="2"></label>
-          <label class="field">Slow SMA (days) <input id="slow" type="number" value="50" min="3"></label>
-          <button class="btn primary" id="runBtn">Run backtest</button>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="chip rise" style="--i:0"><span class="pulse" aria-hidden="true"></span>Seeking co-op roles · Toronto, ON</p>
+        <h1 class="rise" id="hero-title" style="--i:1"><span class="gradient-text">Taichi Imura<br>Poolthupya</span></h1>
+        <p class="hero-role rise" style="--i:2">Machine Learning · Software · Quantitative Development</p>
+        <p class="hero-lead rise" style="--i:3">I'm a Statistics and Data Science student at the University of Toronto. I build and evaluate models, data pipelines and simulations in Python, PyTorch, C++ and SQL, and I report what the results actually show.</p>
+        <div class="hero-actions rise" style="--i:4">
+          <a class="btn btn-primary" href="#projects">See projects and live demos</a>
+          <a class="btn btn-ghost" href="#contact">Contact me</a>
         </div>
-        <div class="stats" id="stats"></div>
-        <canvas id="chart"></canvas>
-        <div class="legend">
-          <span><i class="dot" style="background:#3ddc97"></i>Strategy equity (rebased to 100)</span>
-          <span><i class="dot" style="background:#5aa9ff"></i>Buy &amp; hold</span>
-        </div>
-        <p class="note">Signals use only information available at the prior close (no look-ahead bias). Transaction costs and slippage are not modelled. Results use simulated data and are for illustrative purposes only, not investment advice.</p>
+        <ul class="hero-social rise" style="--i:5" aria-label="Profiles">
+          <li><a href="https://github.com/MiniPandiez" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/taichi-poolthupya-558075256" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg>LinkedIn</a></li>
+          <li><a href="mailto:tpoolthupya@gmail.com"><svg aria-hidden="true"><use href="#icon-mail"/></svg>Email</a></li>
+        </ul>
       </div>
+      <figure class="code-card rise" style="--i:3" aria-label="Summary written as Python code">
+        <div class="code-head" aria-hidden="true"><span></span><span></span><span></span><em>about_me.py</em></div>
+<pre><code><span class="k">from</span> uoft <span class="k">import</span> Student
 
-      <div class="demo">
-        <h4>Black-Scholes Options Pricer</h4>
-        <p class="sub">European option price and Greeks from the closed-form Black-Scholes solution.</p>
-        <div class="controls">
-          <label class="field">Spot price S <input id="S" type="number" value="100" step="1"></label>
-          <label class="field">Strike K <input id="K" type="number" value="105" step="1"></label>
-          <label class="field">Maturity T (years) <input id="T" type="number" value="0.5" step="0.05" min="0.01"></label>
-          <label class="field">Risk-free rate r (%) <input id="r" type="number" value="4" step="0.25"></label>
-          <label class="field">Volatility σ (%) <input id="vol" type="number" value="25" step="1"></label>
-          <label class="field">Option type
-            <select id="type"><option value="call">Call</option><option value="put">Put</option></select>
-          </label>
-          <button class="btn primary" id="priceBtn">Price option</button>
+taichi = Student(
+    program=<span class="s">"BSc (Co-op), Statistics + Data Science"</span>,
+    graduating=<span class="s">"May 2028"</span>,
+    languages=[<span class="s">"Python"</span>, <span class="s">"C++"</span>, <span class="s">"SQL"</span>],
+    ml=[<span class="s">"PyTorch"</span>, <span class="s">"scikit-learn"</span>],
+    internships=<span class="n">3</span>,
+)
+
+<span class="k">assert</span> taichi.tests_hypotheses()
+<span class="k">assert</span> taichi.reports_honest_results()</code></pre>
+      </figure>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <p class="eyebrow reveal">About</p>
+      <h2 class="section-title reveal" id="about-title">Statistical rigour, applied to software</h2>
+      <div class="about-grid">
+        <div class="card reveal">
+          <p>I study Statistics with a minor in Data Science in the co-op program at the University of Toronto, graduating in May 2028. I like problems where careful measurement decides the answer: which model to trust, whether an idea really helps, and how fast a system actually runs.</p>
+          <p>Across three internships I defined evaluation metrics that improved model accuracy by <strong>15%</strong>, automated validation of <strong>5,000+</strong> daily data points at an asset manager, and built SQL pipelines over <strong>1,000+</strong> business invoices.</p>
+          <p>In my own projects I test one idea at a time and keep the result even when it is not the one I hoped for. My PyTorch study found no gain over logistic regression, so the simpler model stayed.</p>
         </div>
-        <div class="split">
-          <div class="stat"><div class="label">Theoretical price</div><div class="value" id="optPrice" style="font-size:30px">&mdash;</div></div>
-          <table><tbody id="greeks"></tbody></table>
+        <div class="card reveal" style="--d:.1s">
+          <dl class="facts">
+            <div><dt>Education</dt><dd>BSc (Co-op), Statistics Major &amp; Data Science Minor<small>University of Toronto · Sep 2024 – May 2028 (expected)</small></dd></div>
+            <div><dt>Relevant coursework</dt><dd><small class="plain">Machine Learning Fundamentals, Probability &amp; Statistical Inference, Multivariable Calculus, Data Structures &amp; Algorithms, OOP</small></dd></div>
+            <div><dt>Location</dt><dd>Toronto, ON</dd></div>
+            <div><dt>Looking for</dt><dd>Co-op roles in machine learning, software and quantitative development</dd></div>
+          </dl>
         </div>
       </div>
-    </article>
 
-    <div class="projects-grid">
-      <article class="card reveal">
-        <span class="badge alt">Project 02</span>
-        <h3>Late-Payment Prediction Study</h3>
-        <ul class="points">
-          <li>Implemented a PyTorch neural network with early stopping to test whether non-linearity improves predictions.</li>
-          <li>Compared it with logistic regression over 5 seeds on synthetic data, using a leakage-free time-based split.</li>
-          <li>Found no measurable gain (ROC AUC 0.784 vs. 0.785; bootstrap 95% CI) and kept the simpler model.</li>
-        </ul>
-        <div class="techs"><span>Python</span><span>PyTorch</span><span>Scikit-learn</span><span>SQL</span><span>Flask</span><span>Docker</span><span>pytest</span></div>
-        <a class="repo" href="https://github.com/MiniPandiez/invoice-risk-scorer" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View source on GitHub <span class="arr">&#8599;</span></a>
-      </article>
-      <article class="card reveal" style="--d:.1s">
-        <span class="badge alt">Project 03</span>
-        <h3>2D Collision Simulation Engine</h3>
-        <ul class="points">
-          <li>Built a seeded, reproducible simulation of 500 autonomous entities with impulse-based physics.</li>
-          <li>Benchmarked grid-based collision search at 6&ndash;8.5x faster than brute force.</li>
-        </ul>
-        <div class="techs"><span>C++17</span><span>CMake</span><span>Python</span><span>Simulation</span><span>GitHub Actions CI</span></div>
-        <a class="repo" href="https://github.com/MiniPandiez/Sandbox-Entity-Mechanics-Prototype" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View source on GitHub <span class="arr">&#8599;</span></a>
-      </article>
-      <article class="card reveal">
-        <span class="badge alt">Project 04</span>
-        <h3>TTC-Style Delay Pattern Analysis</h3>
-        <ul class="points">
-          <li>Built a tested pipeline over 120,000 synthetic records, counting rejected rows by reason.</li>
-          <li>Charted delay patterns by hour, day, route and location.</li>
-        </ul>
-        <div class="techs"><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>Time-Series Analysis</span><span>pytest</span></div>
-        <a class="repo" href="https://github.com/MiniPandiez/ttc-delay-patterns-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub <span class="arr">&#8599;</span></a>
-      </article>
-      <article class="card reveal" style="--d:.1s">
-        <span class="badge alt">Project 05</span>
-        <h3>Market Intelligence Pipeline &amp; Web Scraper</h3>
-        <p class="sub">Automated price-tracking pipeline for Amazon and Best Buy. Fixture-tested HTML parsers (BeautifulSoup and Regex) extract prices, a retrying HTTP session fetches pages, and price history is stored in SQLite with foreign keys and an index. Alerts fire when a price drops to a target, and credentials are stored as salted scrypt hashes. 41 pytest tests run in CI.</p>
-        <div class="techs"><span>Python</span><span>BeautifulSoup</span><span>SQL (SQLite)</span><span>Regex</span><span>pytest</span><span>GitHub Actions CI</span></div>
-        <a class="repo" href="https://github.com/MiniPandiez/data-pipeline-web-scraper" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub <span class="arr">&#8599;</span></a>
-      </article>
-    </div>
-  </section>
+      <ul class="impact" aria-label="Results from internships">
+        <li class="card reveal"><span class="impact-num" data-count="15" data-prefix="+" data-suffix="%">+15%</span><span class="impact-cap">Model accuracy<br><em>Tsuin.ai</em></span></li>
+        <li class="card reveal" style="--d:.06s"><span class="impact-num" data-count="20" data-prefix="−" data-suffix="%">−20%</span><span class="impact-cap">Data retrieval latency<br><em>Tsuin.ai</em></span></li>
+        <li class="card reveal" style="--d:.12s"><span class="impact-num" data-count="5000" data-suffix="+">5,000+</span><span class="impact-cap">Daily data points validated automatically<br><em>MacNicol &amp; Associates</em></span></li>
+        <li class="card reveal" style="--d:.18s"><span class="impact-num" data-count="30" data-prefix="+" data-suffix="%">+30%</span><span class="impact-cap">Reporting efficiency<br><em>MacNicol &amp; Associates</em></span></li>
+        <li class="card reveal" style="--d:.24s"><span class="impact-num" data-count="1000" data-suffix="+">1,000+</span><span class="impact-cap">Business invoices structured with SQL<br><em>FundThrough</em></span></li>
+      </ul>
 
-  <!-- SKILLS -->
-  <section class="block" id="skills">
-    <p class="eyebrow reveal">Skills</p>
-    <h2 class="sec-title reveal">Technical toolkit</h2>
-    <div class="skill-grid">
-      <div class="card reveal"><h3>Languages</h3><div class="chips"><span>Python</span><span>SQL</span><span>C++</span></div></div>
-      <div class="card reveal" style="--d:.08s"><h3>Analytics &amp; Visualization</h3><div class="chips"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Scikit-learn</span><span>SymPy</span><span>BeautifulSoup</span><span>Excel</span></div></div>
-      <div class="card reveal" style="--d:.16s"><h3>Tools &amp; Databases</h3><div class="chips"><span>Relational Databases</span><span>ETL Pipelines</span><span>Git</span><span>CMake</span><span>Linux Command Line</span><span>pytest</span><span>GitHub Actions CI</span></div></div>
-      <div class="card reveal"><h3>AI/ML &amp; Cloud</h3><div class="chips"><span>PyTorch</span><span>Classification Models</span><span>Model Evaluation</span><span>Explainable ML</span><span>Flask APIs</span><span>Docker</span><span>Microsoft Azure (learning)</span></div></div>
-      <div class="card reveal" style="--d:.24s"><h3>Analytical Competencies</h3><div class="chips"><span>Statistical Inference</span><span>KPI Definition</span><span>Data Quality Validation</span><span>Time-Series Analysis</span><span>Hypothesis Testing</span></div></div>
-    </div>
-  </section>
+      <h3 class="subhead reveal">What I bring</h3>
+      <ul class="bring">
+        <li class="card reveal"><h4>Model training &amp; evaluation</h4><p>PyTorch and scikit-learn models, compared against simple baselines on leakage-free, time-based splits.</p></li>
+        <li class="card reveal" style="--d:.06s"><h4>Experimental rigour</h4><p>One hypothesis at a time, several random seeds and bootstrap confidence intervals, with results reported as they come out.</p></li>
+        <li class="card reveal" style="--d:.12s"><h4>Data pipelines</h4><p>Python and SQL pipelines that validate their inputs and count every row they reject, and why.</p></li>
+        <li class="card reveal"><h4>Systems &amp; simulation</h4><p>A C++17 simulation engine whose grid collision search I benchmarked at 6–8.5x faster than brute force.</p></li>
+        <li class="card reveal" style="--d:.06s"><h4>Clear communication</h4><p>Metric definitions and analytics explained to non-technical stakeholders, with assumptions and limitations written down.</p></li>
+        <li class="card reveal" style="--d:.12s"><h4>Tested, reproducible code</h4><p>Seeded runs, automated test suites and continuous integration on every project, including this website.</p></li>
+      </ul>
+    </section>
 
-  <!-- CONTACT -->
-  <section class="block" id="contact">
-    <p class="eyebrow reveal">Contact</p>
-    <h2 class="sec-title reveal">Let&rsquo;s connect</h2>
-    <p class="reveal" style="color:var(--muted);max-width:620px;margin:-8px 0 24px">I am open to Software Engineer and Quantitative Developer opportunities. The best way to reach me is by email.</p>
-    <div class="contact-grid">
-      <a class="card reveal" href="mailto:tpoolthupya@gmail.com"><span class="arrow">&#8599;</span><div class="k">Email</div><div class="v">tpoolthupya@gmail.com</div></a>
-      <a class="card reveal" style="--d:.08s" href="https://www.linkedin.com/in/taichi-poolthupya-558075256" target="_blank" rel="noopener"><span class="arrow">&#8599;</span><div class="k">LinkedIn</div><div class="v">linkedin.com/in/taichi-poolthupya</div></a>
-      <a class="card reveal" style="--d:.16s" href="https://github.com/MiniPandiez" target="_blank" rel="noopener"><span class="arrow">&#8599;</span><div class="k">GitHub</div><div class="v">github.com/MiniPandiez</div></a>
-    </div>
-  </section>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section container" id="experience" aria-labelledby="experience-title">
+      <p class="eyebrow reveal">Experience</p>
+      <h2 class="section-title reveal" id="experience-title">Work experience</h2>
+      <ol class="timeline">
+        <li class="card job reveal">
+          <div class="job-head"><h3>AI/ML Software Engineer Intern</h3><span class="when"><time datetime="2026-05">May 2026</time> – <time datetime="2026-08">August 2026</time></span></div>
+          <p class="org">Tsuin.ai · Toronto, ON</p>
+          <ul>
+            <li>Defined evaluation metrics and data quality rules across large datasets, improving model accuracy by <strong>15%</strong></li>
+            <li>Built reusable <strong>Python</strong> pipelines to audit and clean raw inputs, documenting assumptions and limitations</li>
+            <li>Added performance monitoring to production predictive services, cutting data retrieval latency by <strong>20%</strong></li>
+          </ul>
+        </li>
+        <li class="card job reveal">
+          <div class="job-head"><h3>Quantitative Data Analyst</h3><span class="when"><time datetime="2026-01">January 2026</time> – <time datetime="2026-04">April 2026</time></span></div>
+          <p class="org">MacNicol &amp; Associates Asset Management Inc. · Toronto, ON</p>
+          <ul>
+            <li>Automated validation of <strong>5,000+</strong> daily data points in <strong>Python/Pandas</strong>, replacing manual Excel workflows</li>
+            <li>Established repeatable statistical risk baselines (VaR, volatility), improving reporting efficiency by <strong>30%</strong></li>
+          </ul>
+        </li>
+        <li class="card job reveal">
+          <div class="job-head"><h3>Data Engineering Intern</h3><span class="when"><time datetime="2025-05">May 2025</time> – <time datetime="2025-08">August 2025</time></span></div>
+          <p class="org">FundThrough Inc. · Toronto, ON</p>
+          <ul>
+            <li>Built <strong>SQL</strong> pipelines to clean and structure data from <strong>1,000+</strong> business invoices</li>
+            <li>Standardized metric definitions and communicated reliable analytics to non-technical stakeholders</li>
+          </ul>
+        </li>
+      </ol>
 
-</main>
+      <h3 class="subhead reveal">Activities</h3>
+      <ol class="timeline">
+        <li class="card job reveal">
+          <div class="job-head"><h3>Software Developer</h3><span class="when"><time datetime="2026-01">January 2026</time></span></div>
+          <p class="org">UofTHacks 13 · Toronto, ON</p>
+          <ul>
+            <li>Developed API endpoints for a <strong>Python/Flask</strong> web app prototype during a <strong>36-hour</strong> hackathon</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
 
-<a class="totop" href="#top" aria-label="Back to top">&uarr;</a>
-<footer>&copy; 2026 Taichi Imura Poolthupya · Toronto, ON · <a href="https://github.com/MiniPandiez" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/taichi-poolthupya-558075256" target="_blank" rel="noopener">LinkedIn</a></footer>
+    <!-- ============ PROJECTS ============ -->
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <p class="eyebrow reveal">Projects</p>
+      <h2 class="section-title reveal" id="projects-title">Selected work, with live demos</h2>
+      <p class="section-lead reveal">Every project is open source, tested and checked by continuous integration. The demos run in your browser.</p>
 
-</div>
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="ml" aria-pressed="false">Machine learning</button>
+        <button type="button" class="filter" data-filter="quant" aria-pressed="false">Quantitative finance</button>
+        <button type="button" class="filter" data-filter="systems" aria-pressed="false">Systems &amp; C++</button>
+        <button type="button" class="filter" data-filter="data" aria-pressed="false">Data pipelines</button>
+      </div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
 
-<script>
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      <div class="projects">
+        <!-- Quantitative Finance Lab -->
+        <article class="card project reveal" data-tags="quant" id="project-quant">
+          <header class="project-head">
+            <p class="badge">Featured · Quantitative finance</p>
+            <h3>Quantitative Finance Lab: Strategy Backtester &amp; Options Pricer</h3>
+            <p class="stack">Python · NumPy · pytest · GitHub Actions · JavaScript</p>
+          </header>
+          <ul class="points">
+            <li>Simulates prices with <strong>geometric Brownian motion</strong> and backtests a moving-average crossover against buy-and-hold, with transaction costs and no look-ahead bias</li>
+            <li>Prices European options with <strong>Black-Scholes</strong>, the Greeks and implied volatility</li>
+            <li><strong>39</strong> tests check the maths against textbook values, put-call parity and finite differences</li>
+          </ul>
+          <a class="repo-link" href="https://github.com/MiniPandiez/quantitative-finance-lab" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
 
-/* ================= Page polish: background, scroll effects ================= */
+          <div class="tabs" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="Quantitative Finance Lab demos">
+              <button type="button" role="tab" id="tab-backtest" aria-controls="panel-backtest" aria-selected="true">Strategy backtester</button>
+              <button type="button" role="tab" id="tab-pricer" aria-controls="panel-pricer" aria-selected="false" tabindex="-1">Options pricer</button>
+            </div>
 
-// Animated market-style background lines
-(function () {
-  const cv = document.getElementById("ticker"), ctx = cv.getContext("2d");
-  const STEP = 9, SPEED = 0.35;
-  let W, H, lines = [], x0 = 0;
-  const cfg = [
-    { f: 0.20, rgb: "61,220,151" }, { f: 0.42, rgb: "90,169,255" },
-    { f: 0.64, rgb: "167,139,250" }, { f: 0.84, rgb: "61,220,151" }
-  ];
-  const stepOffset = off => off + (Math.random() - 0.5) * 20 - off * 0.015;
+            <div class="demo" role="tabpanel" id="panel-backtest" aria-labelledby="tab-backtest">
+              <p class="demo-sub">Simulates three years of seeded prices, then compares a moving-average crossover with buy-and-hold. Change any input to rerun.</p>
+              <form class="controls" id="backtest-form">
+                <label class="field">Seed<input name="seed" type="number" value="42" step="1" required></label>
+                <label class="field">Drift (% a year)<input name="drift" type="number" value="8" step="1" required></label>
+                <label class="field">Volatility (% a year)<input name="volatility" type="number" value="25" min="1" max="150" step="1" required></label>
+                <label class="field">Fast average (days)<input name="fast" type="number" value="20" min="2" max="200" step="1" required></label>
+                <label class="field">Slow average (days)<input name="slow" type="number" value="50" min="3" max="400" step="1" required></label>
+                <label class="field">Cost per trade (bps)<input name="cost" type="number" value="5" min="0" max="200" step="1" required></label>
+                <button class="btn btn-small" type="button" id="new-seed">New random path</button>
+              </form>
+              <p class="form-error" id="backtest-error" role="alert"></p>
+              <div class="stats" id="backtest-stats" aria-live="polite"></div>
+              <div class="chart-wrap">
+                <canvas id="backtest-chart" role="img" aria-label="Equity curves for the strategy and buy-and-hold"></canvas>
+              </div>
+              <ul class="legend" aria-label="Legend">
+                <li><span class="swatch swatch-a" aria-hidden="true"></span>Strategy (rebased to 100)</li>
+                <li><span class="swatch swatch-b" aria-hidden="true"></span>Buy-and-hold</li>
+              </ul>
+              <p class="note">Signals use only the previous close. Simulated data, for illustration only; not investment advice.</p>
+            </div>
 
-  function init() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.ceil(W / STEP) + 3;
-    lines = cfg.map(c => {
-      let off = 0; const pts = [];
-      for (let i = 0; i < n; i++) { off = stepOffset(off); pts.push(off); }
-      return { ...c, pts, off };
-    });
-    draw();
-  }
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    for (const L of lines) {
-      const g = ctx.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0, `rgba(${L.rgb},0)`); g.addColorStop(0.3, `rgba(${L.rgb},.55)`);
-      g.addColorStop(0.7, `rgba(${L.rgb},.55)`); g.addColorStop(1, `rgba(${L.rgb},0)`);
-      ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.beginPath();
-      L.pts.forEach((p, i) => { const x = i * STEP + x0, y = H * L.f + p; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-      ctx.stroke();
-    }
-  }
-  function tick() {
-    x0 -= SPEED;
-    if (x0 <= -STEP) {
-      x0 += STEP;
-      for (const L of lines) { L.pts.shift(); L.off = stepOffset(L.pts[L.pts.length - 1]); L.pts.push(L.off); }
-    }
-    draw();
-    requestAnimationFrame(tick);
-  }
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(init, 150); });
-  init();
-  if (!reduceMotion) requestAnimationFrame(tick);
-})();
+            <div class="demo" role="tabpanel" id="panel-pricer" aria-labelledby="tab-pricer" hidden>
+              <p class="demo-sub">European option price and Greeks from the Black-Scholes formula, plus the implied volatility of a market price.</p>
+              <form class="controls" id="pricer-form">
+                <label class="field">Spot price<input name="spot" type="number" value="100" min="0.01" step="any" required></label>
+                <label class="field">Strike<input name="strike" type="number" value="105" min="0.01" step="any" required></label>
+                <label class="field">Maturity (years)<input name="maturity" type="number" value="0.5" min="0.01" step="any" required></label>
+                <label class="field">Risk-free rate (%)<input name="rate" type="number" value="4" step="0.25" required></label>
+                <label class="field">Volatility (%)<input name="vol" type="number" value="25" min="0.1" step="any" required></label>
+                <label class="field">Option<select name="type"><option value="call">Call</option><option value="put">Put</option></select></label>
+              </form>
+              <p class="form-error" id="pricer-error" role="alert"></p>
+              <div class="pricer-grid">
+                <div class="price-box"><span class="label">Theoretical price</span><output id="option-price" for="pricer-form">—</output></div>
+                <table class="greeks"><caption class="sr-only">Option Greeks</caption><tbody id="greeks"></tbody></table>
+              </div>
+              <form class="controls iv-form" id="iv-form">
+                <label class="field">Market price<input name="market" type="number" value="6" min="0" step="any" required></label>
+                <p class="iv-result">Implied volatility: <output id="iv-output" for="iv-form">—</output></p>
+              </form>
+            </div>
+          </div>
+        </article>
 
-// Scroll progress bar + nav state
-(function () {
-  const bar = document.getElementById("progress"), nav = document.getElementById("nav");
-  function onScroll() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
-    nav.classList.toggle("scrolled", window.scrollY > 20);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-})();
+        <!-- Late-Payment Prediction Study -->
+        <article class="card project reveal" data-tags="ml data" id="project-ml">
+          <header class="project-head">
+            <p class="badge badge-alt">Machine learning · Research</p>
+            <h3>Late-Payment Prediction Study</h3>
+            <p class="stack">Python · PyTorch · scikit-learn · SQL · Flask · Docker</p>
+          </header>
+          <p class="question"><strong>Question:</strong> can a neural network find non-linear patterns that logistic regression misses, and rank late invoices better?</p>
+          <ul class="points">
+            <li>Implemented a <strong>PyTorch</strong> neural network with early stopping to test whether non-linearity improves predictions</li>
+            <li>Compared it with logistic regression over <strong>5 seeds</strong> on synthetic data, using a leakage-free time-based split</li>
+            <li>Found no measurable gain (ROC AUC <strong>0.784</strong> vs. <strong>0.785</strong>; bootstrap <strong>95% CI</strong>) and kept the simpler model</li>
+          </ul>
+          <a class="repo-link" href="https://github.com/MiniPandiez/invoice-risk-scorer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
 
-// Reveal on scroll
-(function () {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("in", "done")); return; }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add("in");
-      setTimeout(() => e.target.classList.add("done"), 1300);
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  items.forEach(el => io.observe(el));
-})();
+          <div class="demo">
+            <div class="results-grid">
+              <div>
+                <h4>Test-period scores</h4>
+                <p class="demo-sub" id="ml-caption"></p>
+                <div class="table-scroll">
+                  <table class="results">
+                    <thead><tr><th scope="col">Model</th><th scope="col" class="num">ROC AUC</th><th scope="col" class="num">PR AUC</th><th scope="col" class="num">Brier <span class="hint">(lower is better)</span></th></tr></thead>
+                    <tbody id="ml-table"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4>Difference in ROC AUC, with 95% bootstrap intervals</h4>
+                <p class="demo-sub">An interval that crosses zero means no measurable difference.</p>
+                <div id="ml-chart"></div>
+              </div>
+            </div>
+            <p class="note">Synthetic data generated with a fixed seed: the scores show the method works, not how a model would do on real invoices.</p>
+          </div>
+        </article>
 
-// Active nav link
-(function () {
-  const links = [...document.querySelectorAll(".links a")];
-  const secs = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-  if (!("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  secs.forEach(s => io.observe(s));
-})();
+        <!-- 2D Collision Simulation Engine -->
+        <article class="card project reveal" data-tags="systems" id="project-sim">
+          <header class="project-head">
+            <p class="badge badge-alt">Systems · C++17</p>
+            <h3>2D Collision Simulation Engine</h3>
+            <p class="stack">C++17 · CMake · Python · CI on Linux, Windows &amp; macOS</p>
+          </header>
+          <ul class="points">
+            <li>Built a seeded, reproducible simulation of <strong>500</strong> autonomous entities with impulse-based physics</li>
+            <li>Benchmarked grid-based collision search at <strong>6–8.5x</strong> faster than brute force</li>
+          </ul>
+          <a class="repo-link" href="https://github.com/MiniPandiez/Sandbox-Entity-Mechanics-Prototype" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
 
-// Count-up numbers
-(function () {
-  const els = document.querySelectorAll("[data-count]");
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
-  const fmt = (el, v) => (el.dataset.prefix || "") + v.toLocaleString("en-US") + (el.dataset.suffix || "");
-  els.forEach(el => { el.textContent = fmt(el, 0); });
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target, target = +el.dataset.count, t0 = performance.now(), dur = 1500;
-      const step = now => {
-        const p = Math.min(1, (now - t0) / dur);
-        el.textContent = fmt(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-      io.unobserve(el);
-    });
-  }, { threshold: 0.6 });
-  els.forEach(el => io.observe(el));
-})();
+          <div class="demo">
+            <h4>Try the grid broad phase</h4>
+            <p class="demo-sub">A JavaScript version of the same approach. Each entity is only compared with the ones in its own and neighbouring grid cells, instead of with every other entity.</p>
+            <div class="controls">
+              <label class="field field-wide">Entities: <output id="sim-count-out">500</output><input id="sim-count" type="range" min="100" max="2000" step="100" value="500"></label>
+              <label class="check"><input id="sim-grid" type="checkbox" checked> Show grid</label>
+              <button class="btn btn-small" type="button" id="sim-toggle" aria-pressed="false">Pause</button>
+              <button class="btn btn-small" type="button" id="sim-reset">New seed</button>
+            </div>
+            <div class="chart-wrap sim-wrap">
+              <canvas id="sim-canvas" role="img" aria-label="Animated simulation of circular entities colliding inside a box"></canvas>
+            </div>
+            <div class="stats" id="sim-stats" aria-live="off"></div>
+            <p class="note">Timings are measured live in your browser. The C++ benchmark in the repository found 6.0x with 500 entities and 8.5x with 5,000.</p>
+          </div>
+        </article>
 
-// Back-to-top button
-window.addEventListener("scroll", () => {
-  document.querySelector(".totop").classList.toggle("show", window.scrollY > 600);
-}, { passive: true });
+        <!-- TTC-Style Delay Pattern Analysis -->
+        <article class="card project reveal" data-tags="data" id="project-ttc">
+          <header class="project-head">
+            <p class="badge badge-alt">Data pipelines · Time series</p>
+            <h3>TTC-Style Delay Pattern Analysis</h3>
+            <p class="stack">Python · Pandas · Matplotlib · pytest</p>
+          </header>
+          <ul class="points">
+            <li>Built a tested pipeline over <strong>120,000</strong> synthetic records, counting rejected rows by reason</li>
+            <li>Analyzes delays by hour, day of week, route and location, and writes charts with a summary report</li>
+          </ul>
+          <a class="repo-link" href="https://github.com/MiniPandiez/ttc-delay-patterns-analysis" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
 
-// Cursor spotlight on cards
-document.querySelectorAll(".card").forEach(c => {
-  c.addEventListener("pointermove", e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-    c.style.setProperty("--my", (e.clientY - r.top) + "px");
-  });
-});
+          <div class="demo">
+            <h4>Average delay by hour of day</h4>
+            <div class="stats" id="ttc-stats"></div>
+            <div id="ttc-chart"></div>
+            <details class="data-table">
+              <summary>Show the data as a table</summary>
+              <div class="table-scroll"><table class="results"><thead><tr><th scope="col">Hour</th><th scope="col" class="num">Average delay (min)</th></tr></thead><tbody id="ttc-table"></tbody></table></div>
+            </details>
+            <p class="note">Synthetic data with built-in rush-hour and weekend effects, so the pipeline can be checked against a known answer. It does not describe real TTC service.</p>
+          </div>
+        </article>
 
-/* ================= Quantitative Finance Lab ================= */
+        <!-- Market Intelligence Pipeline -->
+        <article class="card project reveal" data-tags="data">
+          <header class="project-head">
+            <p class="badge badge-alt">Data pipelines · Web scraping</p>
+            <h3>Market Intelligence Pipeline &amp; Web Scraper</h3>
+            <p class="stack">Python · BeautifulSoup · SQLite · Regex · pytest</p>
+          </header>
+          <ul class="points">
+            <li>Tracks prices with fixture-tested <strong>BeautifulSoup</strong> and Regex parsers and a retrying HTTP session</li>
+            <li>Stores price history in <strong>SQLite</strong> with foreign keys and an index, and alerts when a price hits a target</li>
+            <li>Stores credentials as salted scrypt hashes; <strong>41</strong> tests run in CI</li>
+          </ul>
+          <a class="repo-link" href="https://github.com/MiniPandiez/data-pipeline-web-scraper" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
 
-// ---------- Random numbers (seeded, reproducible) ----------
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-function randn(rng) {
-  let u = 0, v = 0;
-  while (u === 0) u = rng();
-  while (v === 0) v = rng();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-}
+    <!-- ============ SKILLS ============ -->
+    <section class="section container" id="skills" aria-labelledby="skills-title">
+      <p class="eyebrow reveal">Skills</p>
+      <h2 class="section-title reveal" id="skills-title">Technical toolkit</h2>
+      <div class="skill-grid">
+        <div class="card reveal"><h3>Machine Learning</h3><ul class="chips"><li>PyTorch</li><li>scikit-learn</li><li>Model Training &amp; Evaluation</li><li>Statistical Inference</li><li>Hypothesis Testing</li></ul></div>
+        <div class="card reveal" style="--d:.06s"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C++</li><li>SQL</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li></ul></div>
+        <div class="card reveal" style="--d:.12s"><h3>Tools</h3><ul class="chips"><li>Git</li><li>GitHub Actions</li><li>pytest</li><li>Linux</li><li>Docker</li><li>CMake</li></ul></div>
+        <div class="card reveal" style="--d:.18s"><h3>Also used in projects</h3><ul class="chips"><li>Flask</li><li>JavaScript</li><li>BeautifulSoup</li><li>SQLite</li><li>Time-Series Analysis</li></ul></div>
+      </div>
+    </section>
 
-// ---------- Price simulation: geometric Brownian motion ----------
-function simulatePrices(seed, n, mu, sigma, S0) {
-  const rng = mulberry32(seed);
-  const dt = 1 / 252;
-  const p = [S0];
-  for (let i = 1; i < n; i++) {
-    const z = randn(rng);
-    p.push(p[i - 1] * Math.exp((mu - 0.5 * sigma * sigma) * dt + sigma * Math.sqrt(dt) * z));
-  }
-  return p;
-}
+    <!-- ============ CONTACT ============ -->
+    <section class="section container" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="section-title reveal" id="contact-title">Let's talk</h2>
+      <p class="section-lead reveal">I'm looking for co-op roles in machine learning, software and quantitative development. Email is the best way to reach me.</p>
+      <div class="contact-grid">
+        <div class="card contact-card reveal">
+          <span class="contact-k">Email</span>
+          <a class="contact-v" href="mailto:tpoolthupya@gmail.com">tpoolthupya@gmail.com</a>
+          <button class="btn btn-small" type="button" id="copy-email" data-email="tpoolthupya@gmail.com">Copy address</button>
+          <span class="copy-status" id="copy-status" role="status"></span>
+        </div>
+        <a class="card contact-card contact-link reveal" style="--d:.06s" href="https://www.linkedin.com/in/taichi-poolthupya-558075256" target="_blank" rel="noopener">
+          <span class="contact-k">LinkedIn</span><span class="contact-v">taichi-poolthupya</span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+        <a class="card contact-card contact-link reveal" style="--d:.12s" href="https://github.com/MiniPandiez" target="_blank" rel="noopener">
+          <span class="contact-k">GitHub</span><span class="contact-v">MiniPandiez</span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
 
-// ---------- Indicators & backtest ----------
-function sma(arr, n) {
-  const out = new Array(arr.length).fill(null);
-  let sum = 0;
-  for (let i = 0; i < arr.length; i++) {
-    sum += arr[i];
-    if (i >= n) sum -= arr[i - n];
-    if (i >= n - 1) out[i] = sum / n;
-  }
-  return out;
-}
+  <a class="to-top" id="to-top" href="#top" aria-label="Back to top">↑</a>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
-function backtest(prices, fast, slow) {
-  const f = sma(prices, fast), s = sma(prices, slow);
-  const strat = [100], bh = [100];
-  const stratRets = [], bhRets = [];
-  for (let i = 1; i < prices.length; i++) {
-    // Position for day i is decided using info available at close i-1 (no look-ahead)
-    const long = f[i - 1] !== null && s[i - 1] !== null && f[i - 1] > s[i - 1];
-    const r = prices[i] / prices[i - 1] - 1;
-    const sr = long ? r : 0;
-    stratRets.push(sr); bhRets.push(r);
-    strat.push(strat[i - 1] * (1 + sr));
-    bh.push(bh[i - 1] * (1 + r));
-  }
-  return { strat, bh, stratRets, bhRets };
-}
-
-function metrics(eq, rets) {
-  const years = rets.length / 252;
-  const last = eq[eq.length - 1] / eq[0];
-  const total = last - 1;
-  const cagr = Math.pow(last, 1 / years) - 1;
-  const mean = rets.reduce((a, b) => a + b, 0) / rets.length;
-  const variance = rets.reduce((a, b) => a + (b - mean) ** 2, 0) / (rets.length - 1);
-  const sd = Math.sqrt(variance);
-  const sharpe = sd > 0 ? (mean / sd) * Math.sqrt(252) : 0;
-  let peak = eq[0], mdd = 0;
-  for (const v of eq) { if (v > peak) peak = v; mdd = Math.min(mdd, v / peak - 1); }
-  return { total, cagr, vol: sd * Math.sqrt(252), sharpe, mdd };
-}
-
-// ---------- Chart (animated draw) ----------
-const chartCanvas = document.getElementById("chart");
-let lastSeries = null, chartAnim = null;
-
-function drawChart(canvas, series, progress) {
-  const dpr = window.devicePixelRatio || 1;
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  if (!w || !h) return;
-  canvas.width = w * dpr; canvas.height = h * dpr;
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-
-  let min = Infinity, max = -Infinity;
-  for (const s of series) for (const v of s.data) { if (v < min) min = v; if (v > max) max = v; }
-  const pad = (max - min) * 0.08;
-  min -= pad; max += pad;
-  const n = series[0].data.length;
-  const X = i => (i / (n - 1)) * (w - 20) + 10;
-  const Y = v => h - 10 - ((v - min) / (max - min)) * (h - 20);
-
-  ctx.strokeStyle = "rgba(120,150,200,.16)"; ctx.lineWidth = 1;
-  for (let k = 0; k <= 4; k++) {
-    const y = 10 + (k / 4) * (h - 20);
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-    const val = max - (k / 4) * (max - min);
-    ctx.fillStyle = "#8fa0bd"; ctx.font = "11px system-ui";
-    ctx.fillText(val.toFixed(0), 6, y - 3);
-  }
-  const count = Math.max(1, Math.round(progress * (n - 1)));
-  series.forEach((s, idx) => {
-    ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.lineJoin = "round";
-    ctx.beginPath();
-    for (let i = 0; i <= count; i++) i === 0 ? ctx.moveTo(X(i), Y(s.data[i])) : ctx.lineTo(X(i), Y(s.data[i]));
-    ctx.stroke();
-    if (idx === 0) { // soft area fill under the strategy line
-      ctx.lineTo(X(count), h - 10); ctx.lineTo(X(0), h - 10); ctx.closePath();
-      const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, "rgba(61,220,151,.20)"); g.addColorStop(1, "rgba(61,220,151,0)");
-      ctx.fillStyle = g; ctx.fill();
-    }
-  });
-}
-
-function animateChart(series) {
-  lastSeries = series;
-  cancelAnimationFrame(chartAnim);
-  if (reduceMotion) { drawChart(chartCanvas, series, 1); return; }
-  const t0 = performance.now();
-  const step = now => {
-    const p = Math.min(1, (now - t0) / 1000);
-    drawChart(chartCanvas, series, 1 - Math.pow(1 - p, 3));
-    if (p < 1) chartAnim = requestAnimationFrame(step);
-  };
-  chartAnim = requestAnimationFrame(step);
-}
-
-// ---------- Backtest UI ----------
-const fmtPct = x => (x * 100).toFixed(1) + "%";
-const cls = x => x >= 0 ? "pos" : "neg";
-
-function runBacktest() {
-  const seed = +document.getElementById("seed").value;
-  const mu = +document.getElementById("mu").value / 100;
-  const sigma = +document.getElementById("sigma").value / 100;
-  const fast = Math.max(2, +document.getElementById("fast").value);
-  const slow = Math.max(fast + 1, +document.getElementById("slow").value);
-  document.getElementById("slow").value = slow;
-
-  const prices = simulatePrices(seed, 756, mu, sigma, 100); // ~3 years of trading days
-  const bt = backtest(prices, fast, slow);
-  const ms = metrics(bt.strat, bt.stratRets);
-  const mb = metrics(bt.bh, bt.bhRets);
-
-  const stat = (label, val, good) =>
-    `<div class="stat"><div class="label">${label}</div><div class="value ${good === undefined ? "" : cls(good)}">${val}</div></div>`;
-  document.getElementById("stats").innerHTML =
-    stat("Strategy return", fmtPct(ms.total), ms.total) +
-    stat("Buy & hold return", fmtPct(mb.total), mb.total) +
-    stat("Strategy CAGR", fmtPct(ms.cagr), ms.cagr) +
-    stat("Sharpe ratio (strategy)", ms.sharpe.toFixed(2), ms.sharpe) +
-    stat("Maximum drawdown", fmtPct(ms.mdd), ms.mdd) +
-    stat("Annualized volatility", fmtPct(ms.vol));
-
-  animateChart([
-    { data: bt.strat, color: "#3ddc97" },
-    { data: bt.bh, color: "#5aa9ff" }
-  ]);
-}
-
-// ---------- Black-Scholes ----------
-// Error function approximation (Abramowitz & Stegun 7.1.26, max error ~1.5e-7)
-function erf(x) {
-  const sign = Math.sign(x); x = Math.abs(x);
-  const t = 1 / (1 + 0.3275911 * x);
-  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
-  return sign * y;
-}
-const Ncdf = x => 0.5 * (1 + erf(x / Math.SQRT2));
-const phi = x => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
-
-function blackScholes(S, K, T, r, sig, type) {
-  const sqrtT = Math.sqrt(T);
-  const d1 = (Math.log(S / K) + (r + 0.5 * sig * sig) * T) / (sig * sqrtT);
-  const d2 = d1 - sig * sqrtT;
-  const disc = Math.exp(-r * T);
-  let price, delta, theta, rho;
-  if (type === "call") {
-    price = S * Ncdf(d1) - K * disc * Ncdf(d2);
-    delta = Ncdf(d1);
-    theta = -(S * phi(d1) * sig) / (2 * sqrtT) - r * K * disc * Ncdf(d2);
-    rho = K * T * disc * Ncdf(d2);
-  } else {
-    price = K * disc * Ncdf(-d2) - S * Ncdf(-d1);
-    delta = Ncdf(d1) - 1;
-    theta = -(S * phi(d1) * sig) / (2 * sqrtT) + r * K * disc * Ncdf(-d2);
-    rho = -K * T * disc * Ncdf(-d2);
-  }
-  const gamma = phi(d1) / (S * sig * sqrtT);
-  const vega = S * phi(d1) * sqrtT;
-  // theta per calendar day, rho per 1% rate move; vega scaled per 1 vol point where displayed
-  return { price, delta, gamma, vega, theta: theta / 365, rho: rho / 100 };
-}
-
-function runPricer() {
-  const S = +document.getElementById("S").value;
-  const K = +document.getElementById("K").value;
-  const T = +document.getElementById("T").value;
-  const r = +document.getElementById("r").value / 100;
-  const sig = +document.getElementById("vol").value / 100;
-  const type = document.getElementById("type").value;
-  if (S <= 0 || K <= 0 || T <= 0 || sig <= 0) { document.getElementById("optPrice").textContent = "Check inputs"; return; }
-
-  const g = blackScholes(S, K, T, r, sig, type);
-  document.getElementById("optPrice").textContent = "$" + g.price.toFixed(4);
-  const rows = [
-    ["Delta", g.delta.toFixed(4)],
-    ["Gamma", g.gamma.toFixed(4)],
-    ["Vega (per 1 vol pt)", (g.vega / 100).toFixed(4)],
-    ["Theta (per day)", g.theta.toFixed(4)],
-    ["Rho (per 1% rate)", g.rho.toFixed(4)]
-  ];
-  document.getElementById("greeks").innerHTML =
-    rows.map(([k, v]) => `<tr><th>${k}</th><td class="num">${v}</td></tr>`).join("");
-}
-
-document.getElementById("runBtn").addEventListener("click", runBacktest);
-document.getElementById("priceBtn").addEventListener("click", runPricer);
-["seed", "mu", "sigma", "fast", "slow"].forEach(id => document.getElementById(id).addEventListener("change", runBacktest));
-["S", "K", "T", "r", "vol", "type"].forEach(id => document.getElementById(id).addEventListener("input", runPricer));
-let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => lastSeries && drawChart(chartCanvas, lastSeries, 1), 120); });
-
-runPricer();
-// Animate the first backtest when the chart scrolls into view
-(function () {
-  runBacktestStatsOnly();
-  if (!("IntersectionObserver" in window)) { runBacktest(); return; }
-  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { runBacktest(); io.disconnect(); } }, { threshold: 0.3 });
-  io.observe(chartCanvas);
-  function runBacktestStatsOnly() {
-    // populate the stat cards immediately so the layout doesn't jump; chart animates on view
-    const seed = +document.getElementById("seed").value;
-    const prices = simulatePrices(seed, 756, 0.08, 0.25, 100);
-    const bt = backtest(prices, 20, 50);
-    const ms = metrics(bt.strat, bt.stratRets), mb = metrics(bt.bh, bt.bhRets);
-    const stat = (l, v, g) => `<div class="stat"><div class="label">${l}</div><div class="value ${g === undefined ? "" : cls(g)}">${v}</div></div>`;
-    document.getElementById("stats").innerHTML =
-      stat("Strategy return", fmtPct(ms.total), ms.total) + stat("Buy & hold return", fmtPct(mb.total), mb.total) +
-      stat("Strategy CAGR", fmtPct(ms.cagr), ms.cagr) + stat("Sharpe ratio (strategy)", ms.sharpe.toFixed(2), ms.sharpe) +
-      stat("Maximum drawdown", fmtPct(ms.mdd), ms.mdd) + stat("Annualized volatility", fmtPct(ms.vol));
-  }
-})();
-</script>
+  <footer class="footer container">
+    <p>© <span id="year">2026</span> Taichi Imura Poolthupya · Toronto, ON</p>
+    <p>Hand-written HTML, CSS and JavaScript, with unit tests. <a href="https://github.com/MiniPandiez/MiniPandiez.github.io" target="_blank" rel="noopener">View this site's source</a></p>
+  </footer>
 </body>
 </html>
