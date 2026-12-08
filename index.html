@@ -195,6 +195,9 @@
     .rise { animation: none; }
     .js .reveal, .js .reveal.in { opacity: 1; transform: none; transition: none; }
   }
+  .points { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .points li { margin-bottom: 6px; }
+  .points li::marker { color: var(--accent); }
   .repo { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 9px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--border); background: rgba(255,255,255,.04); transition: transform .2s, border-color .2s, background .2s; }
   .repo:hover { transform: translateY(-2px); border-color: var(--border-hi); background: rgba(61,220,151,.08); }
   .repo svg { width: 18px; height: 18px; fill: currentColor; }
@@ -232,7 +235,7 @@
     <div class="chip rise" style="--i:0"><i></i>Toronto, ON · University of Toronto</div>
     <h1 class="rise" style="--i:1"><span class="grad">Taichi Imura<br>Poolthupya</span></h1>
     <p class="role rise" style="--i:2">Aspiring Software Engineer, AI/ML &amp; Quantitative Developer</p>
-    <p class="lead rise" style="--i:3">Statistics student developing AI/ML solutions, data pipelines and risk analytics in Python and SQL, with a focus on reliable, well-tested and cloud-ready systems.</p>
+    <p class="lead rise" style="--i:3">Statistics student building and evaluating machine learning models, data pipelines and risk analytics in Python, PyTorch and SQL, with a focus on reliable, well-tested and cloud-ready systems.</p>
     <div class="cta rise" style="--i:4">
       <a class="btn primary" href="#projects">View projects &darr;</a>
       <a class="btn ghost" href="#contact">Get in touch</a>
@@ -258,7 +261,7 @@
       <div class="card reveal" style="--d:.12s">
         <dl class="facts" style="margin:0">
           <dt>Education</dt>
-          <dd>B.Sc. Statistics, Data Science Minor<small>University of Toronto · Sep 2024 – May 2028 (expected)</small></dd>
+          <dd>B.Sc. (Co-op), Statistics Major &amp; Data Science Minor<small>University of Toronto · Sep 2024 – May 2028 (expected)</small></dd>
           <dt>Relevant coursework</dt>
           <dd><small style="font-size:14px;color:var(--text)">Probability &amp; Statistical Inference, Machine Learning Fundamentals, Multivariable Calculus, Data Structures &amp; Algorithms, Object-Oriented Programming</small></dd>
           <dt>Location</dt>
@@ -274,15 +277,15 @@
       <div class="card reveal" style="--d:.08s"><div class="num" data-count="20" data-prefix="&minus;" data-suffix="%">&minus;20%</div><div class="cap">Data retrieval latency<br>Tsuin.ai</div></div>
       <div class="card reveal" style="--d:.16s"><div class="num" data-count="5000" data-suffix="+">5,000+</div><div class="cap">Daily data points automated<br>MacNicol &amp; Associates</div></div>
       <div class="card reveal" style="--d:.24s"><div class="num" data-count="30" data-prefix="+" data-suffix="%">+30%</div><div class="cap">Reporting efficiency<br>MacNicol &amp; Associates</div></div>
-      <div class="card reveal" style="--d:.32s"><div class="num" data-count="25" data-prefix="&minus;" data-suffix="%">&minus;25%</div><div class="cap">SQL query execution time<br>Fund Through</div></div>
+      <div class="card reveal" style="--d:.32s"><div class="num" data-count="25" data-prefix="&minus;" data-suffix="%">&minus;25%</div><div class="cap">SQL query execution time<br>FundThrough</div></div>
     </div>
     <h3 class="reveal" style="margin:44px 0 16px;font-size:24px">What I bring</h3>
     <div class="bring">
-      <div class="card reveal" style="--d:0.00s"><h4>AI/ML solution development</h4><p>Defined model evaluation metrics during an AI/ML internship, and built an invoice risk model end to end, from data to a scoring API.</p></div>
+      <div class="card reveal" style="--d:0.00s"><h4>AI/ML solution development</h4><p>Defined model evaluation metrics during an AI/ML internship, and implemented, trained and evaluated a PyTorch network in a controlled experiment.</p></div>
       <div class="card reveal" style="--d:0.08s"><h4>Python and SQL</h4><p>Python pipelines and SQL ETL across my internships, plus point-in-time feature engineering in SQL.</p></div>
       <div class="card reveal" style="--d:0.16s"><h4>Cloud-based development</h4><p>Containerized services built and tested on GitHub Actions, with an Azure Container Apps deployment guide. Currently building hands-on Azure experience.</p></div>
       <div class="card reveal" style="--d:0.24s"><h4>Analysis and communication</h4><p>Built risk baselines and reporting for decision-makers and non-technical stakeholders, and document assumptions and limitations.</p></div>
-      <div class="card reveal" style="--d:0.32s"><h4>Collaboration and learning</h4><p>Partnered with engineering teams and shipped a prototype in a 36-hour team hackathon, with close attention to data quality and detail.</p></div>
+      <div class="card reveal" style="--d:0.32s"><h4>Initiative and learning</h4><p>Developed API endpoints for a prototype during a 36-hour hackathon, and test ideas with experiments, reporting the results as they come out.</p></div>
     </div>
   </section>
 
@@ -292,7 +295,7 @@
     <h2 class="sec-title reveal">Education and work experience</h2>
     <div class="timeline">
       <article class="card job reveal">
-        <div class="jobhead"><h3>B.Sc. Statistics, Data Science Minor</h3><span class="when">Sep 2024 – May 2028 (expected)</span></div>
+        <div class="jobhead"><h3>B.Sc. (Co-op), Statistics Major &amp; Data Science Minor</h3><span class="when">Sep 2024 – May 2028 (expected)</span></div>
         <div class="org">University of Toronto · Toronto, ON</div>
         <ul>
           <li>Relevant coursework: Probability &amp; Statistical Inference, Machine Learning Fundamentals, Multivariable Calculus, Data Structures &amp; Algorithms, Object-Oriented Programming.</li>
@@ -302,26 +305,33 @@
         <div class="jobhead"><h3>AI/ML Software Engineer Intern</h3><span class="when">May 2026 – Aug 2026</span></div>
         <div class="org">Tsuin.ai · Toronto, ON</div>
         <ul>
-          <li>Partnered with engineering teams to define evaluation metrics and data quality rules across large datasets, improving model accuracy by 15%.</li>
-          <li>Built reusable Python (Pandas, NumPy) pipelines to audit, clean, and standardize raw inputs, documenting schema assumptions and limitations.</li>
-          <li>Integrated performance monitoring into production predictive services, cutting data retrieval latency by 20% and surfacing operational trends.</li>
+          <li>Defined evaluation metrics and data quality rules across large datasets, improving model accuracy by 15%.</li>
+          <li>Built reusable Python pipelines to audit and clean raw inputs, documenting assumptions and limitations.</li>
+          <li>Added performance monitoring to production predictive services, cutting data retrieval latency by 20%.</li>
         </ul>
       </article>
       <article class="card job reveal">
         <div class="jobhead"><h3>Quantitative Data Analyst</h3><span class="when">Jan 2026 – Apr 2026</span></div>
-        <div class="org">MacNicol &amp; Associates Asset Management · Toronto, ON</div>
+        <div class="org">MacNicol &amp; Associates Asset Management Inc. · Toronto, ON</div>
         <ul>
-          <li>Automated the extraction, validation, and structuring of 5,000+ daily market and portfolio data points using Python and Pandas, replacing manual Excel workflows.</li>
-          <li>Established repeatable client portfolio performance and risk baselines (VaR, volatility), improving reporting efficiency by 30% to guide decisions.</li>
+          <li>Automated validation of 5,000+ daily data points in Python and Pandas, replacing manual Excel workflows.</li>
+          <li>Established repeatable statistical risk baselines (VaR, volatility), improving reporting efficiency by 30%.</li>
         </ul>
       </article>
       <article class="card job reveal">
         <div class="jobhead"><h3>Data Engineering Intern</h3><span class="when">May 2025 – Aug 2025</span></div>
-        <div class="org">Fund Through · Toronto, ON</div>
+        <div class="org">FundThrough Inc. · Toronto, ON</div>
         <ul>
-          <li>Standardized metric definitions and schemas across internal reporting dashboards, ensuring reliable analytics for non-technical risk stakeholders.</li>
-          <li>Built and maintained SQL-based ETL pipelines to clean, validate, and structure unstructured transactional data from 1,000+ business invoices.</li>
-          <li>Optimized SQL reporting queries via column indexing and join refactoring, reducing execution time on large datasets by 25%.</li>
+          <li>Built SQL pipelines to clean and structure data from 1,000+ business invoices.</li>
+          <li>Standardized metric definitions and communicated reliable analytics to non-technical stakeholders.</li>
+          <li>Cut query execution time on large datasets by 25% through column indexing and join refactoring.</li>
+        </ul>
+      </article>
+      <article class="card job reveal">
+        <div class="jobhead"><h3>Software Developer</h3><span class="when">Jan 2026</span></div>
+        <div class="org">UofTHacks 13 · Toronto, ON</div>
+        <ul>
+          <li>Developed API endpoints for a Python/Flask web app prototype during a 36-hour hackathon.</li>
         </ul>
       </article>
     </div>
@@ -383,24 +393,41 @@
     <div class="projects-grid">
       <article class="card reveal">
         <span class="badge alt">Project 02</span>
-        <h3>Time-Series Analysis: TTC Delay Patterns</h3>
-        <p class="sub">Python pipeline that validates and analyses 120,000 synthetic TTC-style delay records, generated with known peak-hour, weekend and route effects, to surface temporal and spatial delay patterns. Rejected rows are counted by reason, Pandas workflows handle missing values and timestamps, and Matplotlib charts summarise delays by hour, day, route and location. Covered by 11 pytest tests and CI.</p>
-        <div class="techs"><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>Time-Series Analysis</span><span>pytest</span><span>GitHub Actions CI</span></div>
-        <a class="repo" href="https://github.com/MiniPandiez/ttc-delay-patterns-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub <span class="arr">&#8599;</span></a>
+        <h3>Late-Payment Prediction Study</h3>
+        <ul class="points">
+          <li>Implemented a PyTorch neural network with early stopping to test whether non-linearity improves predictions.</li>
+          <li>Compared it with logistic regression over 5 seeds on synthetic data, using a leakage-free time-based split.</li>
+          <li>Found no measurable gain (ROC AUC 0.784 vs. 0.785; bootstrap 95% CI) and kept the simpler model.</li>
+        </ul>
+        <div class="techs"><span>Python</span><span>PyTorch</span><span>Scikit-learn</span><span>SQL</span><span>Flask</span><span>Docker</span><span>pytest</span></div>
+        <a class="repo" href="https://github.com/MiniPandiez/invoice-risk-scorer" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View source on GitHub <span class="arr">&#8599;</span></a>
       </article>
       <article class="card reveal" style="--d:.1s">
         <span class="badge alt">Project 03</span>
+        <h3>2D Collision Simulation Engine</h3>
+        <ul class="points">
+          <li>Built a seeded, reproducible simulation of 500 autonomous entities with impulse-based physics.</li>
+          <li>Benchmarked grid-based collision search at 6&ndash;8.5x faster than brute force.</li>
+        </ul>
+        <div class="techs"><span>C++17</span><span>CMake</span><span>Python</span><span>Simulation</span><span>GitHub Actions CI</span></div>
+        <a class="repo" href="https://github.com/MiniPandiez/Sandbox-Entity-Mechanics-Prototype" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View source on GitHub <span class="arr">&#8599;</span></a>
+      </article>
+      <article class="card reveal">
+        <span class="badge alt">Project 04</span>
+        <h3>TTC-Style Delay Pattern Analysis</h3>
+        <ul class="points">
+          <li>Built a tested pipeline over 120,000 synthetic records, counting rejected rows by reason.</li>
+          <li>Charted delay patterns by hour, day, route and location.</li>
+        </ul>
+        <div class="techs"><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>Time-Series Analysis</span><span>pytest</span></div>
+        <a class="repo" href="https://github.com/MiniPandiez/ttc-delay-patterns-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub <span class="arr">&#8599;</span></a>
+      </article>
+      <article class="card reveal" style="--d:.1s">
+        <span class="badge alt">Project 05</span>
         <h3>Market Intelligence Pipeline &amp; Web Scraper</h3>
         <p class="sub">Automated price-tracking pipeline for Amazon and Best Buy. Fixture-tested HTML parsers (BeautifulSoup and Regex) extract prices, a retrying HTTP session fetches pages, and price history is stored in SQLite with foreign keys and an index. Alerts fire when a price drops to a target, and credentials are stored as salted scrypt hashes. 41 pytest tests run in CI.</p>
         <div class="techs"><span>Python</span><span>BeautifulSoup</span><span>SQL (SQLite)</span><span>Regex</span><span>pytest</span><span>GitHub Actions CI</span></div>
         <a class="repo" href="https://github.com/MiniPandiez/data-pipeline-web-scraper" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub <span class="arr">&#8599;</span></a>
-      </article>
-      <article class="card reveal" style="grid-column: 1 / -1">
-        <span class="badge alt">Project 04 · Personal Project</span>
-        <h3>Invoice Risk Scorer: Explainable Late-Payment Prediction</h3>
-        <p class="sub">An end-to-end machine learning service on synthetic invoice data. SQL builds point-in-time features so the model never sees the future, a scikit-learn model is evaluated on a time-based split against a simple baseline, and a Flask API returns each risk score with the factors behind it. Includes a model card, automated tests, a Docker container verified in CI and an Azure deployment guide.</p>
-        <div class="techs"><span>Python</span><span>SQL</span><span>Scikit-learn</span><span>Flask</span><span>Docker</span><span>pytest</span><span>GitHub Actions CI</span></div>
-        <a class="repo" href="https://github.com/MiniPandiez/invoice-risk-scorer" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View source on GitHub <span class="arr">&#8599;</span></a>
       </article>
     </div>
   </section>
@@ -412,8 +439,8 @@
     <div class="skill-grid">
       <div class="card reveal"><h3>Languages</h3><div class="chips"><span>Python</span><span>SQL</span><span>C++</span></div></div>
       <div class="card reveal" style="--d:.08s"><h3>Analytics &amp; Visualization</h3><div class="chips"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Scikit-learn</span><span>SymPy</span><span>BeautifulSoup</span><span>Excel</span></div></div>
-      <div class="card reveal" style="--d:.16s"><h3>Tools &amp; Databases</h3><div class="chips"><span>Relational Databases</span><span>ETL Pipelines</span><span>Git</span><span>Linux Command Line</span><span>pytest</span><span>GitHub Actions CI</span></div></div>
-      <div class="card reveal"><h3>AI/ML &amp; Cloud</h3><div class="chips"><span>Classification Models</span><span>Model Evaluation</span><span>Explainable ML</span><span>Flask APIs</span><span>Docker</span><span>Microsoft Azure (learning)</span></div></div>
+      <div class="card reveal" style="--d:.16s"><h3>Tools &amp; Databases</h3><div class="chips"><span>Relational Databases</span><span>ETL Pipelines</span><span>Git</span><span>CMake</span><span>Linux Command Line</span><span>pytest</span><span>GitHub Actions CI</span></div></div>
+      <div class="card reveal"><h3>AI/ML &amp; Cloud</h3><div class="chips"><span>PyTorch</span><span>Classification Models</span><span>Model Evaluation</span><span>Explainable ML</span><span>Flask APIs</span><span>Docker</span><span>Microsoft Azure (learning)</span></div></div>
       <div class="card reveal" style="--d:.24s"><h3>Analytical Competencies</h3><div class="chips"><span>Statistical Inference</span><span>KPI Definition</span><span>Data Quality Validation</span><span>Time-Series Analysis</span><span>Hypothesis Testing</span></div></div>
     </div>
   </section>
