@@ -285,7 +285,7 @@ ul, ol { margin: 0; padding: 0; }
 .field input:invalid { border-color: var(--danger); }
 .field select option { background: var(--surface-solid); }
 .field-wide { min-width: 220px; }
-.field-wide output { color: var(--text); font-weight: 650; }
+
 input[type="range"] { width: 100%; accent-color: var(--accent); }
 .check { display: inline-flex; align-items: center; gap: 8px; padding: 9px 0; color: var(--text-soft); font-size: 14px; cursor: pointer; }
 .check input { width: 16px; height: 16px; accent-color: var(--accent); }
@@ -423,3 +423,6 @@ a.contact-v:hover { color: var(--accent); }
   .stat .value { font-size: 18px; }
   .tab-list [role="tab"] { flex: 1; padding: 10px 8px; }
 }
+
+.btn-run { border-color: rgba(61, 220, 151, 0.45); color: var(--accent); }
+.field > span output { color: var(--text); font-weight: 650; }

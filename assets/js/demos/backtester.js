@@ -185,7 +185,10 @@ export function initBacktester() {
   });
 
   form.addEventListener("input", () => run({ animate: false }));
-  form.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    run();
+  });
   document.getElementById("new-seed").addEventListener("click", () => {
     form.elements.seed.value = String(Math.floor(Math.random() * 100000));
     run();

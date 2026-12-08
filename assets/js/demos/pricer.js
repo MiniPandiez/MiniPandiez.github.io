@@ -58,6 +58,7 @@ export function initPricer() {
 
   form.addEventListener("input", price);
   ivForm.addEventListener("input", solveIv);
-  for (const f of [form, ivForm]) f.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("submit", (event) => { event.preventDefault(); price(); });
+  ivForm.addEventListener("submit", (event) => { event.preventDefault(); solveIv(); });
   price();
 }

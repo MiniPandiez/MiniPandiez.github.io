@@ -79,7 +79,7 @@
           <a class="btn btn-primary" href="#projects">See projects and live demos</a>
           <a class="btn btn-ghost" href="#contact">Contact me</a>
         </div>
-        <ul class="hero-social rise" style="--i:5" aria-label="Profiles">
+        <ul class="hero-social rise" style="--i:5">
           <li><a href="https://github.com/MiniPandiez" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/taichi-poolthupya-558075256" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg>LinkedIn</a></li>
           <li><a href="mailto:tpoolthupya@gmail.com"><svg aria-hidden="true"><use href="#icon-mail"/></svg>Email</a></li>
@@ -122,7 +122,7 @@ taichi = Student(
         </div>
       </div>
 
-      <ul class="impact" aria-label="Results from internships">
+      <ul class="impact">
         <li class="card reveal"><span class="impact-num" data-count="15" data-prefix="+" data-suffix="%">+15%</span><span class="impact-cap">Model accuracy<br><em>Tsuin.ai</em></span></li>
         <li class="card reveal" style="--d:.06s"><span class="impact-num" data-count="20" data-prefix="−" data-suffix="%">−20%</span><span class="impact-cap">Data retrieval latency<br><em>Tsuin.ai</em></span></li>
         <li class="card reveal" style="--d:.12s"><span class="impact-num" data-count="5000" data-suffix="+">5,000+</span><span class="impact-cap">Daily data points validated automatically<br><em>MacNicol &amp; Associates</em></span></li>
@@ -230,6 +230,7 @@ taichi = Student(
                 <label class="field">Fast average (days)<input name="fast" type="number" value="20" min="2" max="200" step="1" required></label>
                 <label class="field">Slow average (days)<input name="slow" type="number" value="50" min="3" max="400" step="1" required></label>
                 <label class="field">Cost per trade (bps)<input name="cost" type="number" value="5" min="0" max="200" step="1" required></label>
+                <button class="btn btn-small btn-run" type="submit">Run backtest</button>
                 <button class="btn btn-small" type="button" id="new-seed">New random path</button>
               </form>
               <p class="form-error" id="backtest-error" role="alert"></p>
@@ -237,7 +238,7 @@ taichi = Student(
               <div class="chart-wrap">
                 <canvas id="backtest-chart" role="img" aria-label="Equity curves for the strategy and buy-and-hold"></canvas>
               </div>
-              <ul class="legend" aria-label="Legend">
+              <ul class="legend">
                 <li><span class="swatch swatch-a" aria-hidden="true"></span>Strategy (rebased to 100)</li>
                 <li><span class="swatch swatch-b" aria-hidden="true"></span>Buy-and-hold</li>
               </ul>
@@ -253,6 +254,7 @@ taichi = Student(
                 <label class="field">Risk-free rate (%)<input name="rate" type="number" value="4" step="0.25" required></label>
                 <label class="field">Volatility (%)<input name="vol" type="number" value="25" min="0.1" step="any" required></label>
                 <label class="field">Option<select name="type"><option value="call">Call</option><option value="put">Put</option></select></label>
+                <button class="btn btn-small btn-run" type="submit">Price option</button>
               </form>
               <p class="form-error" id="pricer-error" role="alert"></p>
               <div class="pricer-grid">
@@ -261,6 +263,7 @@ taichi = Student(
               </div>
               <form class="controls iv-form" id="iv-form">
                 <label class="field">Market price<input name="market" type="number" value="6" min="0" step="any" required></label>
+                <button class="btn btn-small btn-run" type="submit">Solve</button>
                 <p class="iv-result">Implied volatility: <output id="iv-output" for="iv-form">—</output></p>
               </form>
             </div>
@@ -321,7 +324,7 @@ taichi = Student(
             <h4>Try the grid broad phase</h4>
             <p class="demo-sub">A JavaScript version of the same approach. Each entity is only compared with the ones in its own and neighbouring grid cells, instead of with every other entity.</p>
             <div class="controls">
-              <label class="field field-wide">Entities: <output id="sim-count-out">500</output><input id="sim-count" type="range" min="100" max="2000" step="100" value="500"></label>
+              <div class="field field-wide"><span><label for="sim-count">Entities</label>: <output id="sim-count-out" for="sim-count">500</output></span><input id="sim-count" type="range" min="100" max="2000" step="100" value="500"></div>
               <label class="check"><input id="sim-grid" type="checkbox" checked> Show grid</label>
               <button class="btn btn-small" type="button" id="sim-toggle" aria-pressed="false">Pause</button>
               <button class="btn btn-small" type="button" id="sim-reset">New seed</button>
