@@ -74,7 +74,7 @@
         <p class="chip rise" style="--i:0"><span class="pulse" aria-hidden="true"></span>Seeking co-op roles · Toronto, ON</p>
         <h1 class="rise" id="hero-title" style="--i:1"><span class="gradient-text">Taichi Imura<br>Poolthupya</span></h1>
         <p class="hero-role rise" style="--i:2">Machine Learning · Software · Quantitative Development</p>
-        <p class="hero-lead rise" style="--i:3">I'm a Statistics and Data Science student at the University of Toronto. I build and evaluate models, data pipelines and simulations in Python, PyTorch, C++ and SQL, and I report what the results actually show.</p>
+        <p class="hero-lead rise" style="--i:3">I'm a Statistics and Data Science student at the University of Toronto. I build and evaluate models, data pipelines and simulations in Python, PyTorch, TypeScript, C++ and SQL, and I report what the results actually show.</p>
         <div class="hero-actions rise" style="--i:4">
           <a class="btn btn-primary" href="#projects">See projects and live demos</a>
           <a class="btn btn-ghost" href="#contact">Contact me</a>
@@ -273,21 +273,29 @@ taichi = Student(
           </div>
         </article>
 
-        <!-- Options Risk Dashboard -->
-        <article class="card project reveal" data-tags="quant web" id="project-dashboard">
+        <!-- Options Strategy Analyzer -->
+        <article class="card project reveal" data-tags="quant web" id="project-analyzer">
           <header class="project-head">
-            <p class="badge badge-alt">Web · Quantitative finance</p>
-            <h3>Options Risk Dashboard</h3>
+            <p class="badge badge-alt">Web app · Quantitative finance</p>
+            <h3>Options Strategy Analyzer</h3>
             <p class="stack">React · TypeScript · Tailwind CSS · Vite · Vitest · GitHub Actions</p>
           </header>
+          <p class="question"><strong>Question:</strong> what does an options strategy cost, where does it break even, and what happens if the market moves?</p>
           <ul class="points">
-            <li>Single-page app that prices a European option, reports its Greeks and solves implied volatility, written in <strong>strict TypeScript</strong></li>
-            <li>Stress-tests the option across moves in the stock price and volatility, with a hand-written SVG chart and no charting library</li>
-            <li><strong>19</strong> tests cover the pricing maths and the React components; CI type-checks, tests, builds and deploys the site</li>
+            <li>Builds strategies from up to six option legs (spreads, straddles, condors) and prices them with <strong>Black-Scholes</strong>, written in <strong>strict TypeScript</strong></li>
+            <li>Finds break-evens and maximum profit and loss <strong>exactly</strong> from the strikes, and checks the answers against a brute-force scan of prices</li>
+            <li>Stress-tests the position across stock and volatility moves, with Greeks, a hand-written SVG chart and links that share a strategy</li>
+            <li><strong>41</strong> tests cover the maths and the React components; CI type-checks, tests, builds and deploys the app</li>
           </ul>
           <div class="link-row">
-            <a class="repo-link" href="https://github.com/MiniPandiez/options-risk-dashboard" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
-            <a class="repo-link" href="https://minipandiez.github.io/options-risk-dashboard/" target="_blank" rel="noopener">Open the live app<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="repo-link" href="https://github.com/MiniPandiez/options-strategy-analyzer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="repo-link" href="https://minipandiez.github.io/options-strategy-analyzer/" target="_blank" rel="noopener">Open full screen<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          </div>
+
+          <div class="demo">
+            <h4>The live app, embedded</h4>
+            <p class="demo-sub">Pick a preset or edit the legs. Everything is calculated in your browser.</p>
+            <iframe class="embed" src="https://minipandiez.github.io/options-strategy-analyzer/" title="Options Strategy Analyzer, live app" loading="lazy"></iframe>
           </div>
         </article>
 
