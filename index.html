@@ -27,7 +27,7 @@
     "url": "https://minipandiez.github.io/",
     "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Toronto" },
-    "knowsAbout": ["Machine learning", "PyTorch", "Statistics", "Python", "C++", "SQL", "Quantitative finance"],
+    "knowsAbout": ["Machine learning", "PyTorch", "Statistics", "Python", "C++", "TypeScript", "React", "SQL", "Quantitative finance"],
     "sameAs": ["https://github.com/MiniPandiez", "https://www.linkedin.com/in/taichi-poolthupya-558075256"]
   }
   </script>
@@ -196,6 +196,7 @@ taichi = Student(
         <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="filter" data-filter="ml" aria-pressed="false">Machine learning</button>
         <button type="button" class="filter" data-filter="quant" aria-pressed="false">Quantitative finance</button>
+        <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
         <button type="button" class="filter" data-filter="systems" aria-pressed="false">Systems &amp; C++</button>
         <button type="button" class="filter" data-filter="data" aria-pressed="false">Data pipelines</button>
       </div>
@@ -269,6 +270,24 @@ taichi = Student(
                 <p class="iv-result">Implied volatility: <output id="iv-output" for="iv-form">—</output></p>
               </form>
             </div>
+          </div>
+        </article>
+
+        <!-- Options Risk Dashboard -->
+        <article class="card project reveal" data-tags="quant web" id="project-dashboard">
+          <header class="project-head">
+            <p class="badge badge-alt">Web · Quantitative finance</p>
+            <h3>Options Risk Dashboard</h3>
+            <p class="stack">React · TypeScript · Tailwind CSS · Vite · Vitest · GitHub Actions</p>
+          </header>
+          <ul class="points">
+            <li>Single-page app that prices a European option, reports its Greeks and solves implied volatility, written in <strong>strict TypeScript</strong></li>
+            <li>Stress-tests the option across moves in the stock price and volatility, with a hand-written SVG chart and no charting library</li>
+            <li><strong>19</strong> tests cover the pricing maths and the React components; CI type-checks, tests, builds and deploys the site</li>
+          </ul>
+          <div class="link-row">
+            <a class="repo-link" href="https://github.com/MiniPandiez/options-risk-dashboard" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="repo-link" href="https://minipandiez.github.io/options-risk-dashboard/" target="_blank" rel="noopener">Open the live app<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
         </article>
 
@@ -387,9 +406,9 @@ taichi = Student(
       <h2 class="section-title reveal" id="skills-title">Technical toolkit</h2>
       <div class="skill-grid">
         <div class="card reveal"><h3>Machine Learning</h3><ul class="chips"><li>PyTorch</li><li>scikit-learn</li><li>Model Training &amp; Evaluation</li><li>Classification Models</li><li>Explainable ML</li><li>Statistical Inference</li><li>Hypothesis Testing</li></ul></div>
-        <div class="card reveal" style="--d:.06s"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C++</li><li>C#</li><li>.NET</li><li>Object-Oriented Programming</li><li>SQL</li><li>JavaScript</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>SymPy</li></ul></div>
+        <div class="card reveal" style="--d:.06s"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C++</li><li>C#</li><li>.NET</li><li>Object-Oriented Programming</li><li>SQL</li><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>SymPy</li></ul></div>
         <div class="card reveal" style="--d:.12s"><h3>Data &amp; Analytics</h3><ul class="chips"><li>Relational Databases</li><li>SQLite</li><li>ETL Pipelines</li><li>Data Quality Validation</li><li>KPI Definition</li><li>Time-Series Analysis</li><li>Excel</li><li>Salesforce CRM</li><li>Tableau</li><li>Power BI</li><li>BeautifulSoup</li></ul></div>
-        <div class="card reveal" style="--d:.18s"><h3>Tools &amp; Cloud</h3><ul class="chips"><li>Git</li><li>GitHub Actions</li><li>pytest</li><li>xUnit</li><li>Linux Command Line</li><li>Docker</li><li>CMake</li><li>Flask APIs</li><li>Claude Code</li><li>Microsoft Azure (learning)</li></ul></div>
+        <div class="card reveal" style="--d:.18s"><h3>Tools &amp; Cloud</h3><ul class="chips"><li>Git</li><li>GitHub Actions</li><li>pytest</li><li>xUnit</li><li>Linux Command Line</li><li>Docker</li><li>CMake</li><li>REST APIs (Flask)</li><li>Claude Code</li><li>Microsoft Azure (learning)</li></ul></div>
       </div>
     </section>
 
