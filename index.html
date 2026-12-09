@@ -92,7 +92,7 @@
 taichi = Student(
     program=<span class="s">"BSc (Co-op), Statistics + Data Science"</span>,
     graduating=<span class="s">"May 2028"</span>,
-    languages=[<span class="s">"Python"</span>, <span class="s">"C++"</span>, <span class="s">"SQL"</span>],
+    languages=[<span class="s">"Python"</span>, <span class="s">"C++"</span>, <span class="s">"C#"</span>, <span class="s">"SQL"</span>],
     ml=[<span class="s">"PyTorch"</span>, <span class="s">"scikit-learn"</span>],
     internships=<span class="n">3</span>,
 )
@@ -206,12 +206,13 @@ taichi = Student(
           <header class="project-head">
             <p class="badge">Featured · Quantitative finance</p>
             <h3>Quantitative Finance Lab: Strategy Backtester &amp; Options Pricer</h3>
-            <p class="stack">Python · NumPy · pytest · GitHub Actions · JavaScript</p>
+            <p class="stack">Python · C# · .NET · NumPy · pytest · xUnit · GitHub Actions · JavaScript</p>
           </header>
           <ul class="points">
             <li>Simulates prices with <strong>geometric Brownian motion</strong> and backtests a moving-average crossover against buy-and-hold, with transaction costs and no look-ahead bias</li>
             <li>Prices European options with <strong>Black-Scholes</strong>, the Greeks and implied volatility</li>
-            <li><strong>39</strong> tests check the maths against textbook values, put-call parity and finite differences</li>
+            <li>Includes a second implementation in <strong>C# on .NET</strong>, using interfaces and dependency injection so pricers and strategies are swappable</li>
+            <li><strong>39</strong> pytest and <strong>18</strong> xUnit tests check the maths and backtest logic in CI</li>
           </ul>
           <a class="repo-link" href="https://github.com/MiniPandiez/quantitative-finance-lab" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
 
@@ -385,9 +386,9 @@ taichi = Student(
       <h2 class="section-title reveal" id="skills-title">Technical toolkit</h2>
       <div class="skill-grid">
         <div class="card reveal"><h3>Machine Learning</h3><ul class="chips"><li>PyTorch</li><li>scikit-learn</li><li>Model Training &amp; Evaluation</li><li>Classification Models</li><li>Explainable ML</li><li>Statistical Inference</li><li>Hypothesis Testing</li></ul></div>
-        <div class="card reveal" style="--d:.06s"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C++</li><li>SQL</li><li>JavaScript</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>SymPy</li></ul></div>
+        <div class="card reveal" style="--d:.06s"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C++</li><li>C#</li><li>.NET</li><li>Object-Oriented Programming</li><li>SQL</li><li>JavaScript</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>SymPy</li></ul></div>
         <div class="card reveal" style="--d:.12s"><h3>Data &amp; Analytics</h3><ul class="chips"><li>Relational Databases</li><li>SQLite</li><li>ETL Pipelines</li><li>Data Quality Validation</li><li>KPI Definition</li><li>Time-Series Analysis</li><li>Excel</li><li>BeautifulSoup</li></ul></div>
-        <div class="card reveal" style="--d:.18s"><h3>Tools &amp; Cloud</h3><ul class="chips"><li>Git</li><li>GitHub Actions</li><li>pytest</li><li>Linux Command Line</li><li>Docker</li><li>CMake</li><li>Flask APIs</li><li>Microsoft Azure (learning)</li></ul></div>
+        <div class="card reveal" style="--d:.18s"><h3>Tools &amp; Cloud</h3><ul class="chips"><li>Git</li><li>GitHub Actions</li><li>pytest</li><li>xUnit</li><li>Linux Command Line</li><li>Docker</li><li>CMake</li><li>Flask APIs</li><li>Microsoft Azure (learning)</li></ul></div>
       </div>
     </section>
 
