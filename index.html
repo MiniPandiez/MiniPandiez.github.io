@@ -273,6 +273,23 @@ taichi = Student(
           </div>
         </article>
 
+        <!-- LLM Inference Engine -->
+        <article class="card project reveal" data-tags="ml systems" id="project-inference">
+          <header class="project-head">
+            <p class="badge">ML systems · Performance</p>
+            <h3>LLM Inference Engine</h3>
+            <p class="stack">Python · PyTorch · torch.profiler · Docker · pytest · GitHub Actions</p>
+          </header>
+          <p class="question"><strong>Question:</strong> how much do the tricks inside LLM serving systems like vLLM actually save, and do they change the output?</p>
+          <ul class="points">
+            <li>Implements a <strong>KV cache</strong>, a <strong>paged KV cache</strong> with a block allocator, and <strong>continuous batching</strong> with <strong>preemption</strong> when memory runs out</li>
+            <li>KV caching ran <strong>6.6x</strong> faster; continuous batching cut tokens computed by <strong>35%</strong> and peak KV memory by <strong>45%</strong>, though CPU throughput stayed about the same</li>
+            <li>Profiling showed small cache copies made continuous batching <strong>2x</strong> slower than the model math; batching the copies fixed it</li>
+            <li><strong>23</strong> tests prove every method returns identical tokens; CI also runs them in <strong>Docker</strong> under CPU and memory limits</li>
+          </ul>
+          <a class="repo-link" href="https://github.com/MiniPandiez/llm-inference-engine" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </article>
+
         <!-- Options Strategy Analyzer -->
         <article class="card project reveal" data-tags="quant web" id="project-analyzer">
           <header class="project-head">
@@ -413,7 +430,7 @@ taichi = Student(
       <p class="eyebrow reveal">Skills</p>
       <h2 class="section-title reveal" id="skills-title">Technical toolkit</h2>
       <div class="skill-grid">
-        <div class="card reveal"><h3>Machine Learning</h3><ul class="chips"><li>PyTorch</li><li>scikit-learn</li><li>Model Training &amp; Evaluation</li><li>Classification Models</li><li>Explainable ML</li><li>Statistical Inference</li><li>Hypothesis Testing</li></ul></div>
+        <div class="card reveal"><h3>Machine Learning</h3><ul class="chips"><li>PyTorch</li><li>LLM Inference (KV Cache, Continuous Batching)</li><li>Profiling (torch.profiler)</li><li>scikit-learn</li><li>Model Training &amp; Evaluation</li><li>Classification Models</li><li>Explainable ML</li><li>Statistical Inference</li><li>Hypothesis Testing</li></ul></div>
         <div class="card reveal" style="--d:.06s"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C++</li><li>C#</li><li>.NET</li><li>Object-Oriented Programming</li><li>SQL</li><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>SymPy</li></ul></div>
         <div class="card reveal" style="--d:.12s"><h3>Data &amp; Analytics</h3><ul class="chips"><li>Relational Databases</li><li>SQLite</li><li>ETL Pipelines</li><li>Data Quality Validation</li><li>KPI Definition</li><li>Time-Series Analysis</li><li>Excel</li><li>Salesforce CRM</li><li>Tableau</li><li>Power BI</li><li>BeautifulSoup</li></ul></div>
         <div class="card reveal" style="--d:.18s"><h3>Tools &amp; Cloud</h3><ul class="chips"><li>Git</li><li>GitHub Actions</li><li>pytest</li><li>xUnit</li><li>Linux Command Line</li><li>Docker</li><li>CMake</li><li>REST APIs (Flask)</li><li>Claude Code</li><li>Microsoft Azure (learning)</li></ul></div>
