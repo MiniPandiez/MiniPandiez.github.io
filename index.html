@@ -357,12 +357,14 @@ taichi = Student(
         <article class="card project reveal" data-tags="systems" id="project-sim">
           <header class="project-head">
             <p class="badge badge-alt">Systems · C++17</p>
-            <h3>2D Collision Simulation Engine</h3>
+            <h3>Collision Engine &amp; Robot Path Planning</h3>
             <p class="stack">C++17 · CMake · Python · CI on Linux, Windows &amp; macOS</p>
           </header>
           <ul class="points">
             <li>Built a seeded, reproducible simulation of <strong>500</strong> autonomous entities with impulse-based physics</li>
             <li>Benchmarked grid-based collision search at <strong>6–8.5x</strong> faster than brute force</li>
+            <li>Added <strong>A*</strong> path planning for robots on a warehouse-style map: <strong>43x</strong> fewer cells explored and <strong>30x</strong> faster than Dijkstra, with the same path lengths</li>
+            <li>Tests check every path is the shortest, against a brute-force search on <strong>300</strong> random maps</li>
           </ul>
           <a class="repo-link" href="https://github.com/MiniPandiez/Sandbox-Entity-Mechanics-Prototype" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
 
