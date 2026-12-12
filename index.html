@@ -273,6 +273,26 @@ taichi = Student(
           </div>
         </article>
 
+        <!-- Transaction Cost Analysis -->
+        <article class="card project reveal" data-tags="quant data" id="project-tca">
+          <header class="project-head">
+            <p class="badge badge-alt">Trading data · Quantitative finance</p>
+            <h3>Transaction Cost Analysis (TCA) on Equity Executions</h3>
+            <p class="stack">SQL · SQLite · Python · pandas · Excel (openpyxl) · pytest · GitHub Actions</p>
+          </header>
+          <p class="question"><strong>Question:</strong> what did each order really cost, which venues and strategies were cheapest, and did the price move against the client right after a fill?</p>
+          <ul class="points">
+            <li>Measures <strong>implementation shortfall</strong>, <strong>interval VWAP</strong> slippage, effective spread and post-trade <strong>markouts</strong> for <strong>400</strong> orders and <strong>16,600</strong> fills on synthetic data, written in <strong>SQL</strong> and again in pandas, with tests that both agree</li>
+            <li>Finds that passive fills on one venue lose about <strong>6 bps</strong> to adverse selection within 30 seconds, and that impact cost rises from <strong>15</strong> to <strong>39 bps</strong> as orders grow</li>
+            <li>Checks itself: the simulator plants known costs and the tests must recover them, including a control where no effect is planted</li>
+            <li>Produces a written client review with suggested next steps and an <strong>Excel</strong> workbook with charts; <strong>24</strong> tests run in CI</li>
+          </ul>
+          <div class="link-row">
+            <a class="repo-link" href="https://github.com/MiniPandiez/tca-execution-analysis" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>View code on GitHub<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="repo-link" href="https://github.com/MiniPandiez/tca-execution-analysis/blob/main/reports/tca_report.md" target="_blank" rel="noopener">Read the sample review<svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          </div>
+        </article>
+
         <!-- LLM Inference Engine -->
         <article class="card project reveal" data-tags="ml systems" id="project-inference">
           <header class="project-head">
@@ -451,7 +471,7 @@ taichi = Student(
       <div class="skill-grid">
         <div class="card reveal"><h3>Machine Learning</h3><ul class="chips"><li>PyTorch</li><li>LLM Inference (KV Cache, Continuous Batching)</li><li>Profiling (torch.profiler)</li><li>scikit-learn</li><li>Model Training &amp; Evaluation</li><li>Classification Models</li><li>Explainable ML</li><li>Statistical Inference</li><li>Hypothesis Testing</li></ul></div>
         <div class="card reveal" style="--d:.06s"><h3>Programming</h3><ul class="chips"><li>Python</li><li>C++</li><li>C#</li><li>.NET</li><li>Object-Oriented Programming</li><li>SQL</li><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>SymPy</li></ul></div>
-        <div class="card reveal" style="--d:.12s"><h3>Data &amp; Analytics</h3><ul class="chips"><li>Relational Databases</li><li>SQLite</li><li>ETL Pipelines</li><li>Data Quality Validation</li><li>KPI Definition</li><li>Time-Series Analysis</li><li>Excel</li><li>Salesforce CRM</li><li>Tableau</li><li>Power BI</li><li>BeautifulSoup</li></ul></div>
+        <div class="card reveal" style="--d:.12s"><h3>Data &amp; Analytics</h3><ul class="chips"><li>Relational Databases</li><li>SQLite</li><li>ETL Pipelines</li><li>Data Quality Validation</li><li>KPI Definition</li><li>Time-Series Analysis</li><li>Transaction Cost Analysis (TCA)</li><li>Excel</li><li>Salesforce CRM</li><li>Tableau</li><li>Power BI</li><li>BeautifulSoup</li></ul></div>
         <div class="card reveal" style="--d:.18s"><h3>Tools &amp; Cloud</h3><ul class="chips"><li>Git</li><li>GitHub Actions</li><li>pytest</li><li>xUnit</li><li>Linux Command Line</li><li>PowerShell</li><li>Docker</li><li>CMake</li><li>REST APIs (Flask)</li><li>Claude Code</li><li>Microsoft Azure (learning)</li></ul></div>
       </div>
     </section>
